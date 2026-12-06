@@ -245,14 +245,18 @@ def write_charts(summary: dict, output: Path) -> None:
         "axes.spines.top": False, "axes.spines.right": False, "axes.titleweight": "bold",
         "font.size": 10, "font.family": "DejaVu Sans",
     })
+    transaction_labels = {
+        "TRANSFER": "Chuyển tiền", "CASH_OUT": "Rút tiền", "CASH_IN": "Nạp tiền",
+        "PAYMENT": "Thanh toán", "DEBIT": "Ghi nợ",
+    }
     segments = summary["q1_by_type"]
     types = sorted(segments, key=lambda name: segments[name]["fraud_cases"])
     values = [segments[name]["fraud_cases"] for name in types]
     fig, ax = plt.subplots(figsize=(8.3, 4.4), layout="constrained")
-    bars = ax.barh(types, values, color=BLUE)
+    bars = ax.barh([transaction_labels.get(name, name) for name in types], values, color=BLUE)
     ax.bar_label(bars, labels=[f"{value:,}" for value in values], padding=5)
     fraud_types = [name for name in reversed(types) if segments[name]["fraud_cases"]]
-    ax.set(xlabel="Số giao dịch có nhãn gian lận", title="Ca gian lận tập trung ở " + " và ".join(fraud_types))
+    ax.set(xlabel="Số giao dịch có nhãn gian lận", title="Ca gian lận tập trung ở " + " và ".join(transaction_labels.get(name, name).lower() for name in fraud_types))
     ax.margins(x=0.18)
     save_chart(fig, output, "01_fraud_by_type.png")
 
@@ -262,23 +266,24 @@ def write_charts(summary: dict, output: Path) -> None:
     bars = ax.barh(["Đánh dấu đúng", "Bỏ sót"], values, color=[BLUE, RED])
     ax.bar_label(bars, labels=[f"{value:,}" for value in values], padding=5)
     missed = f"{1 - rule['recall']:.2%}".replace(".", ",")
-    ax.set(xlabel="Số ca gian lận thực tế", title=f"Cờ tĩnh bỏ sót {missed} ca gian lận")
+    ax.set(xlabel="Số ca gian lận thực tế", title=f"Quy tắc có sẵn bỏ sót {missed} ca gian lận")
     ax.margins(x=0.18)
     save_chart(fig, output, "02_static_rule_gap.png")
 
     fig, (amount_ax, hour_ax) = plt.subplots(1, 2, figsize=(12, 4.5), layout="constrained")
     for name, color in zip(ELIGIBLE_TYPES, [BLUE, RED]):
         profile = summary["q3_amount_and_hour"][name]
-        for label, dashes, vietnamese in (("clean", "--", "sạch"), ("fraud", "-", "gian lận")):
+        for label, dashes, vietnamese in (("clean", "--", "hợp lệ"), ("fraud", "-", "gian lận")):
             amounts = [profile["amount_percentiles"][label][f"p{p}"] for p in PERCENTILES]
-            amount_ax.plot([f"p{p}" for p in PERCENTILES], amounts, dashes, color=color,
-                           marker="o", label=f"{name} · {vietnamese}")
-        hour_ax.plot(range(24), [row["fraud_rate"] for row in profile["by_hour"]], color=color, label=name)
-    amount_ax.set(title="Ca gian lận có mức tiền cao ở p90", ylabel="Số tiền (đơn vị PaySim)")
+            amount_ax.plot([str(p) for p in PERCENTILES], amounts, dashes, color=color,
+                           marker="o", label=f"{transaction_labels[name]} · {vietnamese}")
+        hour_ax.plot(range(24), [row["fraud_rate"] for row in profile["by_hour"]], color=color, label=transaction_labels[name])
+    amount_ax.set(title="Giao dịch gian lận có số tiền cao ở phân vị 90",
+                  xlabel="Phân vị", ylabel="Số tiền (đơn vị PaySim)")
     amount_ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
     amount_ax.legend(frameon=False, fontsize=8)
     hour_ax.set(title="Tỷ lệ gian lận cao nhất vào đầu ngày mô phỏng",
-                xlabel="Giờ mô phỏng (step % 24)", xticks=range(0, 24, 3))
+                xlabel="Giờ trong ngày mô phỏng", xticks=range(0, 24, 3))
     hour_ax.yaxis.set_major_formatter(PercentFormatter(1))
     hour_ax.legend(frameon=False)
     save_chart(fig, output, "03_amount_and_hour_patterns.png")
@@ -292,14 +297,14 @@ def write_charts(summary: dict, output: Path) -> None:
         rows = [row["test"] for row in tradeoff[key]]
         ax.plot([row["routing_rate"] for row in rows], [row["recall"] for row in rows],
                 marker="o", label=label, color=color)
-    for name, label in (("recommended_medium", "MEDIUM"), ("recommended_high", "HIGH")):
+    for name, label in (("recommended_medium", "Ngưỡng cảnh báo"), ("recommended_high", "Ngưỡng rủi ro cao")):
         row = tradeoff[name]["test"]
         ax.annotate(label, (row["routing_rate"], row["recall"]), xytext=(5, 8), textcoords="offset points")
     ax.xaxis.set_major_formatter(PercentFormatter(1))
     ax.yaxis.set_major_formatter(PercentFormatter(1))
     recall = f"{tradeoff['recommended_medium']['test']['recall']:.2%}".replace(".", ",")
-    ax.set(xlabel="Tỷ lệ giao dịch chuyển lên Tầng 2", ylabel="Recall",
-           title=f"Ngưỡng MEDIUM bắt được {recall} ca gian lận trên tập test")
+    ax.set(xlabel="Tỷ lệ giao dịch chuyển lên Tầng 2", ylabel="Tỷ lệ phát hiện",
+           title=f"Ngưỡng cảnh báo phát hiện {recall} ca gian lận trên tập kiểm thử")
     ax.axvspan(0.05, 0.15, color="#e4eef2", zorder=0, label="Mục tiêu định tuyến 5–15%")
     ax.legend(frameon=False)
     save_chart(fig, output, "04_tier1_tradeoff_curve.png")

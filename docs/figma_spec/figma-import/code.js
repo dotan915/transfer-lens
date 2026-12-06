@@ -4,7 +4,7 @@ async function buildTinHieuPrototype() {
     canvas: "#EFF3F5", surface: "#FFFFFF", subtle: "#F5F8F9", ink: "#122731",
     muted: "#4E6370", line: "#D6E0E4", teal: "#006A61", tealSoft: "#E4F3EF",
     low: "#216348", lowSoft: "#E7F4EB", medium: "#79500C", mediumSoft: "#FFF1D5",
-    high: "#962D38", highSoft: "#FCECEE", baseline: "#586D7C", v1: "#35728E", v2: "#087A6A",
+    high: "#962D38", highSoft: "#FCECEE", baseline: "#586D7C", promptBaseline: "#35728E", local: "#087A6A", promptRefined: "#7C5231",
   };
   let family = "Be Vietnam Pro";
   try {
@@ -110,7 +110,7 @@ async function buildTinHieuPrototype() {
   text(transfer, 34, 230, 310, "125.000 ₫", { bold: true, size: 29 });
   field(transfer, "Nội dung chuyển tiền", "Thanh toán hóa đơn đã đối chiếu.", 298, 70);
   field(transfer, "Tài khoản người nhận", "000000020001", 407);
-  text(transfer, 20, 493, 350, "Hệ thống che PII trước khi phân tích bằng AI.", { color: C.muted, size: 12 });
+  text(transfer, 20, 493, 350, "Hệ thống che thông tin cá nhân trước khi phân tích tin nhắn.", { color: C.muted, size: 12 });
   button(transfer, "Kiểm tra giao dịch", 20, 523, 350, "primary", "feedback");
   line(transfer, 20, 589, 350);
   text(transfer, 20, 605, 350, "Thử kịch bản cảnh báo", { bold: true, size: 15 });
@@ -119,13 +119,13 @@ async function buildTinHieuPrototype() {
 
   const medium = container("medium", "02 · Cảnh báo mức Trung bình", 432, 0, 390, 844);
   wallet(medium);
-  result(medium, "Cần kiểm tra", "Tầng 1 ghi nhận tín hiệu cần kiểm tra.", C.medium, C.mediumSoft);
+  result(medium, "Cần kiểm tra", "Hệ thống phát hiện dấu hiệu cần kiểm tra.", C.medium, C.mediumSoft);
   text(medium, 20, 310, 350, "Tín hiệu Tầng 1", { bold: true, size: 15 });
   quote(medium, 342, "Người nhận mới · Điểm Tầng 1 vượt ngưỡng");
   text(medium, 20, 402, 350, "Xác minh người nhận qua kênh đáng tin cậy trước khi chuyển.", { size: 14 });
   button(medium, "Quay lại kiểm tra", 20, 481, 350, "primary", "transfer");
-  button(medium, "Vẫn tiếp tục chuyển", 20, 536, 350, "outline", "feedback");
-  button(medium, "Báo giao dịch an toàn", 20, 591, 350, "link", "feedback");
+  button(medium, "Tiếp tục chuyển", 20, 536, 350, "outline", "feedback");
+  button(medium, "Báo cảnh báo nhầm", 20, 591, 350, "link", "feedback");
 
   const high = container("high", "03 · Cảnh báo mức Cao", 864, 0, 390, 844);
   wallet(high);
@@ -133,9 +133,9 @@ async function buildTinHieuPrototype() {
   text(high, 20, 300, 350, "Trích dẫn từ tin nhắn", { bold: true, size: 15 });
   quote(high, 327, "“công an”");
   quote(high, 375, "“xác minh”");
-  button(high, "Đã chuyển hồ sơ vào Risk Ops", 20, 430, 350, "link", "case");
+  button(high, "Xem hồ sơ tại Risk Ops", 20, 430, 350, "link", "case");
   button(high, "Hủy giao dịch", 20, 642, 350, "primary", "transfer");
-  button(high, "Báo giao dịch an toàn", 20, 698, 350, "link", "feedback");
+  button(high, "Báo cảnh báo nhầm", 20, 698, 350, "link", "feedback");
 
   function confirmVariant(verified) {
     const component = figma.createComponent();
@@ -148,7 +148,7 @@ async function buildTinHieuPrototype() {
     box(check, "Checkbox", 13, 16, 19, 19, verified ? C.teal : C.surface, verified ? null : C.muted, 4);
     if (verified) text(check, 14, 16, 17, "✓", { color: C.surface, bold: true, size: 12, align: "CENTER" });
     text(check, 43, 12, 294, "Tôi đã xác minh người nhận qua kênh đáng tin cậy.", { size: 13 });
-    button(component, "Vẫn chuyển sau xác minh", 0, 72, 350, verified ? "outline" : "disabled", verified ? "feedback" : null);
+    button(component, "Tiếp tục sau khi xác minh", 0, 72, 350, verified ? "outline" : "disabled", verified ? "feedback" : null);
     return { component, check };
   }
   const unchecked = confirmVariant(false);
@@ -161,22 +161,22 @@ async function buildTinHieuPrototype() {
   link(checked.check, unchecked.component, "CHANGE_TO");
   place(high, unchecked.component.createInstance(), 20, 499);
 
-  const checker = container("checker", "04 · Scam Checker và PII", 1296, 0, 390, 844);
+  const checker = container("checker", "04 · Kiểm tra tin nhắn", 1296, 0, 390, 844);
   wallet(checker, true);
   text(checker, 20, 145, 350, "Kiểm tra tin nhắn", { size: 22, bold: true });
   field(checker, "Tin nhắn cần kiểm tra", "Người tự xưng shipper đòi phí kích hoạt để giao đơn tôi chưa đặt.", 186, 72);
-  const masked = box(checker, "Bản đã che PII", 20, 306, 350, 120, C.subtle, C.line, 8);
-  text(masked, 13, 13, 324, "Bản đã che PII", { size: 14, bold: true });
+  const masked = box(checker, "Bản đã che thông tin cá nhân", 20, 306, 350, 120, C.subtle, C.line, 8);
+  text(masked, 13, 13, 324, "Bản đã che thông tin cá nhân", { size: 14, bold: true });
   text(masked, 13, 44, 324, "Người tự xưng shipper đòi phí kích hoạt. Liên hệ [PHONE].", { size: 13, color: C.teal });
   quote(checker, 445, "“shipper” · “phí kích hoạt”");
-  button(checker, "Đã chuyển hồ sơ vào Risk Ops", 20, 509, 350, "link", "case");
+  button(checker, "Xem hồ sơ tại Risk Ops", 20, 509, 350, "link", "case");
   button(checker, "Báo lừa đảo", 20, 570, 350, "primary", "feedback");
   button(checker, "Kiểm tra tin nhắn khác", 20, 625, 350, "outline", "checker");
 
   const feedback = container("feedback", "05 · Phản hồi và báo cáo", 1728, 0, 390, 844);
   wallet(feedback);
-  result(feedback, "Đã ghi nhận kết quả", "Phản hồi đã được lưu trong phiên demo.", C.low, C.lowSoft);
-  quote(feedback, 305, "Giao dịch mô phỏng: 125.000 ₫");
+  result(feedback, "Đã chuyển tiền mô phỏng", "Phản hồi đã được lưu trong phiên mô phỏng.", C.low, C.lowSoft);
+  quote(feedback, 305, "125.000 ₫ · Giao dịch mô phỏng");
   button(feedback, "Tạo giao dịch mới", 20, 387, 350, "primary", "transfer");
   button(feedback, "Kiểm tra tin nhắn khác", 20, 442, 350, "outline", "checker");
 
@@ -219,7 +219,7 @@ async function buildTinHieuPrototype() {
     }
   }
   function watchlist(root, y, confirmed) {
-    const panelNode = panel(root, "Watchlist", 40, y, 1360, confirmed ? 126 : 103);
+    const panelNode = panel(root, "Danh sách theo dõi", 40, y, 1360, confirmed ? 126 : 103);
     text(panelNode, 18, 68, 330, "Tài khoản", { color: C.muted, bold: true });
     text(panelNode, 464, 68, 330, "Nguồn", { color: C.muted, bold: true });
     text(panelNode, 930, 68, 330, "Hồ sơ", { color: C.muted, bold: true });
@@ -229,16 +229,16 @@ async function buildTinHieuPrototype() {
       text(panelNode, 930, 96, 340, "TH-001");
     }
   }
-  const queue = container("queue", "06 · Risk Ops Case Queue", 0, 925, 1440, 900);
-  desktop(queue, "queue", "Risk Ops", "Rà soát bằng chứng, xử lý hồ sơ và cập nhật Watchlist.");
+  const queue = container("queue", "06 · Hàng đợi Risk Ops", 0, 925, 1440, 900);
+  desktop(queue, "queue", "Risk Ops", "Rà soát bằng chứng, xử lý hồ sơ và cập nhật danh sách theo dõi.");
   queueRows(queue, false);
   const queueDetail = panel(queue, "Chi tiết hồ sơ", 466, 203, 934, 335);
   icon(queueDetail, 455, 120, C.teal, C.tealSoft);
   text(queueDetail, 155, 172, 632, "Chọn một hồ sơ để đọc tín hiệu và bằng chứng.", { align: "CENTER", color: C.muted, size: 15 });
   watchlist(queue, 562, false);
 
-  const details = container("case", "07 · Chi tiết hồ sơ và Watchlist", 1480, 925, 1440, 900);
-  desktop(details, "queue", "Risk Ops", "Rà soát bằng chứng, xử lý hồ sơ và cập nhật Watchlist.");
+  const details = container("case", "07 · Chi tiết hồ sơ và Danh sách theo dõi", 1480, 925, 1440, 900);
+  desktop(details, "queue", "Risk Ops", "Rà soát bằng chứng, xử lý hồ sơ và cập nhật danh sách theo dõi.");
   queueRows(details, true);
   const casePanel = panel(details, "TH-001", 466, 203, 934, 492);
   const metadata = box(casePanel, "Thông tin giao dịch", 20, 75, 894, 72, C.subtle, null, 8);
@@ -250,50 +250,50 @@ async function buildTinHieuPrototype() {
   text(casePanel, 20, 195, 850, "Điểm PaySim vượt ngưỡng · Người nhận mới · Tần suất giao dịch cao", { color: C.teal });
   line(casePanel, 20, 229, 894);
   text(casePanel, 20, 248, 810, "Bằng chứng Tầng 2", { bold: true });
-  text(casePanel, 20, 277, 850, "Người nhắn tự xưng công an, yêu cầu chuyển tiền xác minh.\nHẹn xác minh người gửi qua kênh chính thức.", { color: C.muted });
+  text(casePanel, 20, 277, 850, "Người nhắn tự xưng công an, yêu cầu chuyển tiền xác minh.\nHãy xác minh người gửi qua kênh chính thức.", { color: C.muted });
   box(casePanel, "Trích dẫn hồ sơ", 20, 328, 894, 42, C.subtle, C.line, 6);
   text(casePanel, 32, 338, 850, "“công an” · “xác minh”", { size: 14 });
   text(casePanel, 20, 386, 850, "Lịch sử người nhận · Chưa có giao dịch trước đó.", { size: 13, color: C.muted });
-  button(casePanel, "Xác nhận & thêm Watchlist", 20, 427, 245, "primary", "dashboard");
-  button(casePanel, "Đánh dấu cảnh báo nhầm", 277, 427, 230, "outline", "queue");
+  button(casePanel, "Xác nhận & thêm Danh sách theo dõi", 20, 427, 245, "primary", "dashboard");
+  button(casePanel, "Cảnh báo nhầm", 277, 427, 230, "outline", "queue");
   watchlist(details, 720, true);
 
-  const dash = container("dashboard", "08 · KPI và giám sát AI", 2960, 925, 1440, 900);
-  desktop(dash, "dashboard", "Dashboard", "Theo dõi phiên demo và đối chiếu kết quả đánh giá AI.");
-  const live = panel(dash, "Chỉ số phiên demo", 40, 203, 1360, 163);
-  const liveLabels = ["Giao dịch đã kiểm tra", "Hủy giao dịch rủi ro cao", "Báo giao dịch an toàn", "Độ trễ P95", "Fallback Rate"];
+  const dash = container("dashboard", "08 · Dashboard", 2960, 925, 1440, 900);
+  desktop(dash, "dashboard", "Dashboard", "Theo dõi phiên mô phỏng và so sánh kết quả kiểm thử.");
+  const live = panel(dash, "Chỉ số phiên mô phỏng", 40, 203, 1360, 163);
+  const liveLabels = ["Giao dịch đã kiểm tra", "Hủy giao dịch rủi ro cao", "Báo cảnh báo nhầm", "Độ trễ P95", "Dùng phương án dự phòng", "Sinh trắc học mô phỏng"];
   liveLabels.forEach((label, index) => {
-    text(live, 18 + index * 270, 78, 246, label, { size: 13, color: C.muted });
-    text(live, 18 + index * 270, 104, 246, "—", { size: 25, bold: true });
+    text(live, 18 + index * 225, 78, 215, label, { size: 13, color: C.muted });
+    text(live, 18 + index * 225, 104, 215, "—", { size: 25, bold: true });
   });
-  const chart = panel(dash, "So sánh đánh giá AI · 80 ca tiếng Việt", 40, 391, 830, 459);
+  const chart = panel(dash, "So sánh kết quả kiểm thử · 80 ca tiếng Việt", 40, 391, 830, 459);
   for (let i = 0; i < 5; i += 1) {
     const y = 110 + i * 66;
     line(chart, 59, y, 735);
     text(chart, 10, y - 8, 40, `${100 - i * 25}%`, { size: 11, color: C.muted, align: "RIGHT" });
   }
-  const series = [[55, 90, 100], [32, 32, 32], [80, 70, 75], [0, 50, 62.5], [null, 100, 100]];
-  const names = ["Recall", "Báo nhầm", "Mập mờ", "Chèn lệnh", "Trích dẫn"];
+  const series = [[55.0, 95.0, 90.0, 100.0], [32.0, 36.0, 32.0, 32.0], [80.0, 50.0, 75.0, 75.0], [0.0, 37.5, 75.0, 87.5], [null, null, 100.0, 100.0]];
+  const names = ["Phát hiện", "Báo nhầm", "Thiếu dữ kiện", "Chèn lệnh", "Trích dẫn"];
   series.forEach((group, index) => {
     group.forEach((score, barIndex) => {
-      if (score) box(chart, `${names[index]} · ${score}%`, 79 + index * 143 + barIndex * 33, 374 - score * 2.64,
-        27, score * 2.64, [C.baseline, C.v1, C.v2][barIndex], null, 2);
+      if (score) box(chart, `${names[index]} · ${score}%`, 79 + index * 143 + barIndex * 28, 374 - score * 2.64,
+        23, score * 2.64, [C.baseline, C.local, C.promptBaseline, C.promptRefined][barIndex], null, 2);
     });
     text(chart, 70 + index * 143, 390, 119, names[index], { size: 12, color: C.muted, align: "CENTER" });
   });
-  [["Baseline", C.baseline], ["AI v1", C.v1], ["AI v2", C.v2]].forEach(([label, color], i) => {
-    box(chart, label, 523 + i * 92, 79, 10, 10, color, null, 2);
-    text(chart, 538 + i * 92, 74, 75, label, { size: 12, color: C.muted });
+  [["Rule-only", C.baseline], ["Local SLM + RAG", C.local], ["Baseline Prompt", C.promptBaseline], ["Refined Prompt", C.promptRefined]].forEach(([label, color], i) => {
+    box(chart, label, 65 + i * 181, 79, 10, 10, color, null, 2);
+    text(chart, 81 + i * 181, 74, 157, label, { size: 12, color: C.muted });
   });
-  const issues = panel(dash, "Lỗi đánh giá", 894, 391, 506, 251);
-  ["Mức rủi ro lệch nhãn     22 → 16", "Sai định dạng JSON     3 → 0", "Sai loại lừa đảo     9 → 5"].forEach((row, i) => {
+  const issues = panel(dash, "Cập nhật kho kịch bản", 894, 391, 506, 251);
+  ["E18 · MEDIUM → HIGH · PAT-PILOT-01", "E19 · MEDIUM → MEDIUM · PAT-PILOT-02", "E20 · MEDIUM → HIGH · PAT-PILOT-03"].forEach((row, i) => {
     text(issues, 18, 78 + i * 39, 458, row, { size: 14 });
     line(issues, 18, 109 + i * 39, 468);
   });
-  const cost = panel(dash, "Chi phí ước tính · 1 triệu giao dịch", 894, 660, 506, 190);
-  text(cost, 18, 72, 466, "Gọi AI cho mọi giao dịch · 404,62 USD", { size: 14, color: C.muted });
-  text(cost, 18, 110, 466, "Kiến trúc hai tầng · 53,00 USD", { size: 14, color: C.teal, bold: true });
-  text(cost, 18, 146, 466, "Tham chiếu đơn giá Groq Developer", { size: 12, color: C.muted });
+  const cost = panel(dash, "Chi phí và độ trễ ước tính", 894, 660, 506, 190);
+  text(cost, 18, 72, 466, "Gọi mô hình cho mọi giao dịch · 404,62 USD", { size: 14, color: C.muted });
+  text(cost, 18, 110, 466, "Hai tầng · 56,31 USD", { size: 14, color: C.teal, bold: true });
+  text(cost, 18, 146, 466, "Ba tầng · 189,64 USD", { size: 12, color: C.muted });
 
   for (const [node, destination, navigation] of deferred) {
     const target = typeof destination === "string" ? frames[destination] : destination;

@@ -1,4 +1,4 @@
-"""Project Fintech v3 cost and customer-path latency with measured distributions."""
+"""Project model cost and sender latency from recorded benchmark measurements."""
 
 import bisect
 import json
@@ -9,7 +9,7 @@ from src.eval.run_eval import write_json
 from src.eval.unit_economics import EDA_PATH, TRANSACTIONS
 
 
-V3_PRICING = {
+BENCHMARK_PRICING = {
     ("groq", "openai/gpt-oss-120b"): {
         "usd_per_million_input_tokens": 0.33,
         "usd_per_million_output_tokens": 0.71,
@@ -33,7 +33,7 @@ def weighted_p95(paths):
 
 
 def project(directory=DESTINATION):
-    report = json.loads((directory / "eval_v3_fintech_report.json").read_text(encoding="utf-8"))
+    report = json.loads((directory / "eval_report.json").read_text(encoding="utf-8"))
     eda = json.loads(EDA_PATH.read_text(encoding="utf-8"))
     transfers = {
         case.golden.case_id for case in read_cases()
@@ -41,17 +41,17 @@ def project(directory=DESTINATION):
     }
 
     def transfer_decisions(configuration):
-        stored = json.loads((directory / f"{configuration}_checkpoint.json").read_text(encoding="utf-8"))
+        stored = json.loads((directory / "runs" / f"{configuration}_checkpoint.json").read_text(encoding="utf-8"))
         return [row for key, row in stored["decisions"].items() if key in transfers]
 
     rules = [row["elapsed_ms"] for row in transfer_decisions("rule_only")]
     local = [row["elapsed_ms"] for row in transfer_decisions("local_rag")]
-    cloud = [row["elapsed_ms"] for row in transfer_decisions("cloud_v2_rag") if row["llm_request_sent"]]
-    v2 = report["configurations"]["cloud_v2_rag"]
-    tokens = v2["metrics"]["tokens"]
+    cloud = [row["elapsed_ms"] for row in transfer_decisions("refined_prompt") if row["llm_request_sent"]]
+    refined = report["configurations"]["refined_prompt"]
+    tokens = refined["metrics"]["tokens"]
     if not all((rules, local, cloud, tokens["calls_with_reported_usage"])):
-        raise ValueError("Complete the actual v3 run before projecting unit economics.")
-    pricing = V3_PRICING[(v2["benchmark"]["provider"], v2["benchmark"]["model"])]
+        raise ValueError("Complete the benchmark before projecting unit economics.")
+    pricing = BENCHMARK_PRICING[(refined["benchmark"]["provider"], refined["benchmark"]["model"])]
     unit_price = (tokens["average_input"] * pricing["usd_per_million_input_tokens"]
                   + tokens["average_output"] * pricing["usd_per_million_output_tokens"]) / 1_000_000
     synchronous = eda["q5_tier1_tradeoff"]["recommended_medium"]["test"]["routing_rate"]
@@ -74,7 +74,7 @@ def project(directory=DESTINATION):
         "scenarios": scenarios,
         "scope": "Ước tính cho 1 triệu giao dịch. Phương án ba tầng dùng tỷ lệ ca HIGH đủ điều kiện trên mẫu giả lập. Scam Checker được tính riêng.",
         "latency_basis": "Weighted empirical P95 from measured transfer paths; excludes provider pacing, queue delay and cold starts.",
-        "cloud_latency_proxy": "Cloud-only approximated by measured v2 routed transfer latency including Tier 1.",
+        "cloud_latency_proxy": "Cloud-only approximated by measured Refined Prompt routed transfer latency including Tier 1.",
         "async_assumption": "One cloud call per eligible HIGH local transfer. Cost excludes infrastructure and analyst staffing.",
         "paySim_medium_routing_rate": synchronous,
         "synthetic_high_transfer_enrichment": high,
@@ -89,24 +89,24 @@ def chart(result, destination: Path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    labels = ["Cloud toàn bộ", "Hai tầng", "Ba tầng"]
+    labels = ["Gọi mô hình cho mọi giao dịch", "Hai tầng", "Ba tầng"]
     colors = ["#586D7C", "#35728E", "#087A6A"]
     fig, panels = plt.subplots(1, 2, figsize=(10.8, 4.5), layout="constrained")
     rows = result["scenarios"]
     for ax, field, title in zip(panels, ("cost_usd", "estimated_customer_p95_ms"),
-                               ("Chi phí mô hình · USD", "P95 phía người gửi · ms")):
+                               ("Chi phí mô hình (USD)", "Thời gian phản hồi P95 (ms)")):
         bars = ax.barh(labels, [r[field] for r in rows], color=colors)
         ax.invert_yaxis()
         ax.bar_label(bars, fmt="%.2f", padding=5)
         ax.margins(x=.22)
         ax.spines[["right", "top", "left"]].set_visible(False)
         ax.set_title(title, loc="left")
-    fig.suptitle("Tín Hiệu · Dự phóng trên 1 triệu giao dịch")
+    fig.suptitle("Chi phí và độ trễ trên một triệu giao dịch")
     fig.savefig(destination, dpi=165, facecolor="white")
     plt.close(fig)
 
 
 if __name__ == "__main__":
     result = project()
-    write_json(DESTINATION / "unit_economics_v3.json", result)
-    chart(result, DESTINATION / "architecture_comparison_v3.png")
+    write_json(DESTINATION / "unit_economics.json", result)
+    chart(result, DESTINATION / "architecture_comparison.png")

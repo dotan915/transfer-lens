@@ -27,14 +27,14 @@ Demo cục bộ bằng tiếng Việt, dùng khoản chuyển và tài khoản g
 - Luồng chuyển tiền có mức LOW, MEDIUM và HIGH. Chặn cứng áp dụng khi khớp danh sách mô phỏng hoặc quyết định Maker–Checker đã duyệt. Scam Checker có thể trả UNCERTAIN khi thiếu dữ kiện.
 - Hành động chuyển tiền là mô phỏng. Mô hình PaySim dùng dữ liệu giả lập và cần hiệu chỉnh trước khi áp dụng cho giao dịch thật.
 - Tài khoản nhận được giữ trong dữ liệu demo để đối chiếu Watchlist. API LLM nhận nội dung tin nhắn đã che.
-- Nhãn và giải thích cho người dùng viết tiếng Việt. Tầng 1, Tầng 2, Risk Ops, Watchlist và PII là thuật ngữ cố định của dự án.
+- Nhãn và giải thích cho người dùng viết tiếng Việt. Giao diện gọi Watchlist là danh sách theo dõi và viết PII thành thông tin cá nhân.
 
 ## Evidence on Hand
 
 - `outputs/eda/eda_summary.json` và bốn biểu đồ PaySim.
-- `outputs/eval/eval_v1_report.json`, `eval_v2_report.json` và `unit_economics.json` từ các lượt đánh giá có theo dõi.
+- `outputs/eval/historical/baseline_prompt_report.json`, `refined_prompt_report.json` và `unit_economics.json` từ các lượt đánh giá có theo dõi.
 - `data/golden_test_set.csv` gồm 80 ca đã được rà soát.
-- `data/golden_test_set_v3.csv` gồm 100 ca giả lập. Báo cáo Master v2 nằm trong `outputs/eval/fintech_v3`.
+- `data/transfer_scenarios.csv` gồm 100 ca giả lập. Báo cáo đánh giá nằm trong `outputs/eval`.
 
 ## Product Principles
 

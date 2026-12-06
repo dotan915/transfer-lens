@@ -2,7 +2,7 @@
 
 ## Định hướng
 
-Operate Mode cho bản demo tiếng Việt. Cảm giác như một bàn kiểm soát giao dịch gọn gàng trong môi trường sáng. Nền lạnh nhẹ, chữ xanh đen và màu xanh ngọc cho thao tác chính. Các đường kẻ và cột số giúp đọc nhanh bằng chứng và chỉ số.
+Giao diện dùng nền sáng, chữ xanh đen và màu xanh ngọc cho thao tác chính. Đường kẻ tách các nhóm bằng chứng. Các cột số căn thẳng hàng để dễ so sánh.
 
 ## Màu
 
@@ -25,9 +25,9 @@ Operate Mode cho bản demo tiếng Việt. Cảm giác như một bàn kiểm s
 | high / high-soft | `#962D38` / `#FCECEE` | HIGH |
 | uncertain / uncertain-soft | `#395979` / `#EBF2F9` | UNCERTAIN |
 | baseline | `#586D7C` | Cột Baseline |
-| v1 | `#35728E` | Cột AI v1 |
-| v2 | `#087A6A` | Cột AI v2 |
-| cloud-v2 | `#7C5231` | Cột Cloud v2 + RAG trong bộ 100 ca |
+| prompt-baseline | `#35728E` | Cột Baseline Prompt |
+| local | `#087A6A` | Cột Local SLM + RAG |
+| prompt-refined | `#7C5231` | Cột Refined Prompt trong bộ 100 ca |
 
 ## Chữ và số
 
@@ -38,7 +38,7 @@ Be Vietnam Pro với hỗ trợ đầy đủ dấu tiếng Việt. Mã giao dị
 - Hệ khoảng cách 4, 8, 12, 16, 20, 24, 32, 40 px. Viền 1 px. Bo 8 px cho điều khiển, 12 px cho khối và 20 px cho khung điện thoại trên desktop.
 - Thanh đầu trang chứa tên, ba tab và trạng thái kết nối. Chiều rộng nội dung tối đa 1360 px. Khoảng lề 40 px trên desktop và 16 px trên mobile.
 - Mô phỏng desktop gồm cột kịch bản, màn hình điện thoại 390 px và panel phân tích. Dưới 1160 px, panel phân tích xuống dưới. Dưới 760 px, điện thoại lên trước danh sách kịch bản và phân tích.
-- Header ví cao tối thiểu 59 px. Risk Ops dùng hàng đợi bên trái, chi tiết bên phải, Watchlist ở dưới. Các panel Desktop của Risk Ops và Dashboard cách nhau 22 px. Mobile hiển thị lần lượt theo thứ tự thao tác. Lọc bằng trường chọn có nhãn.
+- Header ví cao tối thiểu 59 px. Risk Ops dùng hàng đợi bên trái, chi tiết bên phải, danh sách theo dõi ở dưới. Các panel Desktop của Risk Ops và Dashboard cách nhau 22 px. Mobile hiển thị lần lượt theo thứ tự thao tác. Lọc bằng trường chọn có nhãn.
 - Dashboard dùng dải chỉ số, biểu đồ bốn cấu hình, bảng đối chiếu cập nhật kho mẫu và bảng chi phí ba kiến trúc. Dữ liệu chưa có mẫu hiển thị dấu gạch cùng mô tả mẫu số.
 - Trạng thái chặn cứng dùng màu HIGH và nút quay lại. Risk Ops có bộ chọn vai trò, nhật ký duyệt và các hành động phù hợp với trạng thái. Kho kịch bản dùng danh sách mẫu và biểu mẫu chỉnh sửa.
 - Kết quả trong điện thoại thay thế biểu mẫu và đưa focus đến tiêu đề. HIGH dùng xác nhận có chủ đích. Điều hướng đổi màu và gạch chân, con trỏ dùng viền focus rõ.

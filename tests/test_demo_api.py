@@ -39,8 +39,8 @@ def test_review_confirmation_updates_the_next_transfer_and_telemetry(tmp_path):
     assert metrics["live"]["open_cases"] == 1
     assert metrics["live"]["watchlist_entries"] == 1
     assert metrics["live"]["high_cancellation_rate"] == {"numerator": 1, "denominator": 1, "rate": 1.0}
-    assert metrics["eval_v2"]["metrics"]["cases"] == 80
-    assert metrics["error_counts"]["v1"]
+    assert metrics["historical"]["refined_prompt"]["metrics"]["cases"] == 80
+    assert metrics["historical"]["error_counts"]["baseline_prompt"]
     assert client.get("/api/cases").json()["cases"][0]["recipient_history"][0]["case_id"] == "API-01"
 
 

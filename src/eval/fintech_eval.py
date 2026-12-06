@@ -1,4 +1,4 @@
-"""Checkpointed Master v2 evaluation on the 100 synthetic cases."""
+"""Evaluate four configurations on the 100 synthetic transfer cases."""
 
 import argparse
 import asyncio
@@ -20,12 +20,12 @@ from src.risk_engine.pipeline import RiskEngine
 from src.risk_engine.rag_retriever import SEED_PATH
 from src.risk_engine.schemas import FinalDecision, ScamPattern, TransactionInput
 from src.risk_engine.tier1_scorer import MODEL_PATH, PROJECT_ROOT, load_model
-from src.risk_engine.tier2_llm import LLMSettings, PROMPT_DIR
+from src.risk_engine.tier2_llm import LLMSettings, prompt_path
 
 
-DATASET = PROJECT_ROOT / "data/golden_test_set_v3.csv"
-DESTINATION = PROJECT_ROOT / "outputs/eval/fintech_v3"
-CONFIGURATIONS = ("rule_only", "local_rag", "cloud_v1_rag", "cloud_v2_rag")
+DATASET = PROJECT_ROOT / "data/transfer_scenarios.csv"
+DESTINATION = PROJECT_ROOT / "outputs/eval"
+CONFIGURATIONS = ("rule_only", "local_rag", "baseline_prompt", "refined_prompt")
 BLOCKING = {"provider_config", "provider_quota", "throttled"}
 ELEVATED = {"MEDIUM", "HIGH"}
 
@@ -143,17 +143,18 @@ def archive_errors(path, cases, decisions):
 
 
 async def run_configuration(engine, cases, configuration, destination, request_limit, pace):
-    cloud = configuration.startswith("cloud")
-    version = "v1" if configuration == "cloud_v1_rag" else "v2"
+    cloud = configuration in {"baseline_prompt", "refined_prompt"}
+    version = "baseline" if configuration == "baseline_prompt" else "refined"
     metadata = {
         "configuration": configuration, "provider": engine.settings.provider if cloud else None,
         "model": engine.settings.model if cloud else None, "prompt_version": version if cloud else None,
         **{name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in {
             "dataset_sha256": DATASET, "model_sha256": MODEL_PATH, "kb_sha256": SEED_PATH,
-            "prompt_sha256": PROMPT_DIR / f"scam_guard_{version}.txt",
+            "prompt_sha256": prompt_path(version),
         }.items()},
     }
-    checkpoint = destination / f"{configuration}_checkpoint.json"
+    checkpoint = destination / "runs" / f"{configuration}_checkpoint.json"
+    checkpoint.parent.mkdir(exist_ok=True)
     saved = json.loads(checkpoint.read_text(encoding="utf-8")) if checkpoint.exists() else {
         "metadata": metadata, "requests_attempted": 0, "decisions": {},
     }
@@ -208,8 +209,10 @@ async def run_configuration(engine, cases, configuration, destination, request_l
             print(f"{configuration}: {len(saved['decisions'])}/100; {saved['requests_attempted']} requests.", flush=True)
     decisions = {key: FinalDecision.model_validate_json(json.dumps(row)) for key, row in saved["decisions"].items()}
     report = {"benchmark": metadata, "metrics": metrics(cases, decisions), "requests_attempted": saved["requests_attempted"]}
-    write_json(destination / f"{configuration}_report.json", report)
-    archive_errors(destination / f"{configuration}_error_cases.csv", cases, decisions)
+    reports = destination / "reports"
+    reports.mkdir(exist_ok=True)
+    write_json(reports / f"{configuration}_report.json", report)
+    archive_errors(reports / f"{configuration}_error_cases.csv", cases, decisions)
     return report
 
 
@@ -244,7 +247,7 @@ async def run(args):
     load_model()
     settings = LLMSettings.from_environment() if args.cloud else LLMSettings("mock")
     if args.cloud and settings.provider != "groq":
-        raise ValueError("Configure the authorized Groq provider for the v3 cloud benchmark.")
+        raise ValueError("Configure the authorized Groq provider for the cloud benchmark.")
     variants = CONFIGURATIONS if args.cloud else CONFIGURATIONS[:2]
     args.output.mkdir(parents=True, exist_ok=True)
     remaining = args.max_requests
@@ -255,16 +258,16 @@ async def run(args):
         for key in variants:
             reports[key] = await run_configuration(engine, cases, key, args.output, remaining, args.pace_tpm)
             remaining -= reports[key]["requests_attempted"]
-            if key == "cloud_v1_rag" and reports[key]["requests_attempted"]:
+            if key == "baseline_prompt" and reports[key]["requests_attempted"]:
                 await asyncio.sleep(10)
     aggregate = {
         "cases": len(cases), "configurations": reports,
         "adaptation_same_cases_before_after_kb_update": await adaptation(cases),
-        "limitations": ["Synthetic set; A–D reused from v1/v2; E is synthetic and not an independent field trial.",
+        "limitations": ["Synthetic set; A–D reused from the 80-case benchmark; E is synthetic and not an independent field trial.",
                         "Before/after adaptation measures retrieval and classification on authored examples.",
                         "Rule-only includes the existing lightweight PaySim scorer and deterministic policy rules."],
     }
-    filename = "eval_v3_fintech_report.json" if args.cloud else "local_diagnostics.json"
+    filename = "eval_report.json" if args.cloud else "local_diagnostics.json"
     write_json(args.output / filename, aggregate)
     print(f"Wrote {filename}.", flush=True)
 

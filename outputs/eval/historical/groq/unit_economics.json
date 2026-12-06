@@ -1,0 +1,31 @@
+{
+  "pricing_assumption": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "source": "https://console.groq.com/docs/models#production-models",
+    "checked_on": "2026-12-04",
+    "tier": "Developer plan text",
+    "usd_per_million_input_tokens": 0.33,
+    "usd_per_million_output_tokens": 0.71
+  },
+  "scope": "1,000,000 TRANSFER and CASH_OUT transactions, matching PaySim routing scope.",
+  "latency_assumption": "Approximates provider overhead by subtracting the measured Tier 1-only mean from the mean end-to-end provider path. Excludes rate-limit waits.",
+  "routing_assumption": "Uses validation-selected MEDIUM on the PaySim temporal test split.",
+  "usage_samples": 76,
+  "average_input_tokens": 766.3421052631579,
+  "average_output_tokens": 213.69736842105263,
+  "all_traffic_to_llm": {
+    "transactions": 1000000,
+    "llm_calls": 1000000,
+    "routing_rate": 1.0,
+    "cost_usd": 404.62,
+    "estimated_mean_latency_ms": 1105.45
+  },
+  "two_tier": {
+    "transactions": 1000000,
+    "llm_calls": 130995,
+    "routing_rate": 0.130994526736458,
+    "cost_usd": 53.0,
+    "estimated_mean_latency_ms": 149.1
+  }
+}

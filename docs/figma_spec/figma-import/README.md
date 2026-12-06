@@ -9,8 +9,8 @@ Bộ dựng tạo một trang Figma Design có tám màn hình chỉnh sửa đ�
 3. Chạy plugin mới từ **Plugins → Development**. Một trang tên **Transfer Lens · Prototype** sẽ xuất hiện.
 4. Chọn **Present** và thử hai luồng **Ví điện tử · Luồng chuyển tiền** và **Risk Ops · Hàng đợi hồ sơ**. Mở **Share prototype** để sao chép link phù hợp với quyền chia sẻ của bạn.
 
-Ở luồng ví, chọn **Giả danh công an** để thử cảnh báo cao và nút xác nhận. Ở luồng Risk Ops, chọn hồ sơ, xác nhận để đi đến Dashboard, rồi mở Watchlist qua thanh điều hướng.
+Ở luồng ví, chọn **Giả danh công an** để thử cảnh báo cao và nút xác nhận. Ở luồng Risk Ops, chọn hồ sơ, xác nhận để đi đến Dashboard, rồi mở danh sách theo dõi qua thanh điều hướng.
 
-Trạng thái giao dịch trong prototype là mẫu đã dựng sẵn. Bạn có thể thử dữ liệu nhập, việc lưu hồ sơ và vòng lặp Watchlist trên [web demo](https://tin-hieu-transfer-guard.workspace-664634.chatgpt.site).
+Trạng thái giao dịch trong prototype là mẫu đã dựng sẵn. Bạn có thể thử dữ liệu nhập, việc lưu hồ sơ và việc cập nhật danh sách theo dõi trên [web demo](https://tin-hieu-transfer-guard.workspace-664634.chatgpt.site).
 
 [Hướng dẫn tạo plugin của Figma](https://developers.figma.com/docs/plugins/plugin-quickstart-guide/)

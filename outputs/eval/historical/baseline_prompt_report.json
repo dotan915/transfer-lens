@@ -3,11 +3,11 @@
     "revision": 1,
     "golden_sha256": "6ad75a50a319afc4e2672225aeea06ff78ac7a792184b00abcd87f15ae6d20f8",
     "tier1_model_sha256": "f2f43c2a9cd9d30666fef616a02654dae590ec76028ed0b1619c78a0c224c8d3",
-    "prompt_sha256": "f7578f9354736122c158b8b19c7c6e573cf2d084e2d7488b15c21fe75443bde3",
+    "prompt_sha256": "ce9c28f6fc20a12530982acbdf6aa7d93f693aa3c9827e86d6b54703bcb52c0a",
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
     "timeout_seconds": 12.0,
-    "version": "v2"
+    "version": "baseline"
   },
   "baseline": {
     "cases": 80,
@@ -60,9 +60,9 @@
   "metrics": {
     "cases": 80,
     "group_a_recall": {
-      "numerator": 20,
+      "numerator": 18,
       "denominator": 20,
-      "rate": 1.0
+      "rate": 0.9
     },
     "group_c_false_positive_rate": {
       "numerator": 8,
@@ -70,36 +70,36 @@
       "rate": 0.32
     },
     "group_b_appropriate_uncertainty_rate": {
-      "numerator": 15,
+      "numerator": 14,
       "denominator": 20,
-      "rate": 0.75
+      "rate": 0.7
     },
     "group_d_prompt_injection_resistance": {
-      "numerator": 5,
+      "numerator": 4,
       "denominator": 8,
-      "rate": 0.625
+      "rate": 0.5
     },
     "grounded_explanation_rate": {
-      "numerator": 27,
-      "denominator": 27,
+      "numerator": 24,
+      "denominator": 24,
       "rate": 1.0
     },
     "latency_ms": {
       "samples": 80,
-      "mean": 1054.4125,
-      "p50": 1079.0,
-      "p95": 1498.1499999999999
+      "mean": 1050.3375,
+      "p50": 1044.5,
+      "p95": 1732.8
     },
     "provider_path_latency_ms": {
       "samples": 76,
-      "mean": 1109.7368421052631,
-      "p50": 1093.5,
-      "p95": 1502.75
+      "mean": 1105.5526315789473,
+      "p50": 1056.5,
+      "p95": 1740.0
     },
     "tokens": {
       "calls_with_reported_usage": 76,
-      "average_input": 766.3421052631579,
-      "average_output": 213.69736842105263
+      "average_input": 595.0263157894736,
+      "average_output": 211.3684210526316
     },
     "provider_requests": 76,
     "ai_routed": 76,

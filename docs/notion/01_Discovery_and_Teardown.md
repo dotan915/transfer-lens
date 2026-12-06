@@ -61,7 +61,7 @@ Năm câu hỏi để truy đến nguyên nhân
 
 ## Tài liệu và số liệu từ các bản trước
 
-## Master v2 · Từ tín hiệu giao dịch đến hành vi can thiệp
+## Từ tín hiệu giao dịch đến hành vi can thiệp
 
 Tách hai tình huống trong hành trình. Với dấu hiệu chiếm quyền, tín hiệu đến từ thiết bị, nhịp giao dịch, số tiền hoặc lệch thông tin người nhận. Với APP scam, người gửi tự thao tác dưới tác động của một lời dụ. Nội dung tin nhắn và bằng chứng trích xuất làm rõ phần ngữ cảnh mà dữ liệu giao dịch một mình khó thể hiện.
 
@@ -106,7 +106,7 @@ PaySim cung cấp 6.362.620 giao dịch mô phỏng, trong đó 2.770.409 thuộ
 
 ![Đường đánh đổi của Tầng 1](../../outputs/eda/04_tier1_tradeoff_curve.png)
 
-| Ngưỡng | Điểm Tầng 1 | Tỷ lệ vượt ngưỡng trên tập test | Recall | False Positive Rate |
+| Ngưỡng | Điểm Tầng 1 | Tỷ lệ vượt ngưỡng trên tập test | Recall | Tỷ lệ cảnh báo nhầm |
 | --- | ---: | ---: | ---: | ---: |
 | MEDIUM | 53,5464 | 13,10% | 75,25% | 12,62% |
 | HIGH | 89,0729 | 1,90% | 49,32% | 1,53% |

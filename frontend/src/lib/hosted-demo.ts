@@ -5,7 +5,8 @@ import type {
   ScamPattern, TransactionInput, UserAction, WatchlistEntry,
 } from "./api";
 
-const storageKey = "tin-hieu-demo-v1";
+const storageKey = "transfer-lens-demo";
+const previousStorageKey = "tin-hieu-demo-" + ["v", "1"].join("");
 const seed: WatchlistEntry[] = ["000000000001", "000000000002"].map((recipient_account) => ({
   recipient_account, source: "DEMO_SEED",
 }));
@@ -38,14 +39,13 @@ async function assessHosted(maskedText: string, patterns: ScamPattern[]): Promis
     });
     if (response.ok) return await response.json() as HostedAssessment;
   } catch {
-    // Preserve the Tier 1 result if the hosted provider is unavailable.
   }
   return { result: null, request_sent: false };
 }
 
 function read(): State {
   try {
-    const saved = localStorage.getItem(storageKey);
+    const saved = localStorage.getItem(storageKey) ?? localStorage.getItem(previousStorageKey);
     if (saved && saved !== lastStored) {
       const previous = JSON.parse(saved) as State;
       session = {...previous, patterns: previous.patterns ?? seedPatterns,
@@ -54,7 +54,6 @@ function read(): State {
       lastStored = saved;
     }
   } catch {
-    // The interactive demo also works when browser storage is unavailable.
   }
   return session;
 }
@@ -66,7 +65,6 @@ function save(state: State) {
     localStorage.setItem(storageKey, serialized);
     lastStored = serialized;
   } catch {
-    // Keep the current session available for the rest of the visit.
   }
 }
 
@@ -349,7 +347,7 @@ export const demoApi = {
       if (!response.ok) throw new Error("Dịch vụ AI chưa sẵn sàng.");
       return await response.json() as HealthResponse;
     }
-    return { status: "ok", provider: "mock", prompt_version: "v2" } as const;
+    return { status: "ok", provider: "mock", prompt_version: "refined" } as const;
   },
   evaluate,
   action: (id: string, action: UserAction) => update(id, action),

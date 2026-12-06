@@ -125,13 +125,13 @@ interface EvalReport {
   metrics: EvalMetrics;
 }
 
-export interface FintechEval {
+export interface TransferEvaluation {
   cases: number;
   configurations: Record<string, {metrics: EvalMetrics & { group_e_policy_match_pre_kb_update: Rate; provider_requests: number }}>;
   adaptation_same_cases_before_after_kb_update: {case_id:string; before_risk:RiskLevel; after_risk:RiskLevel; expected_pattern_id:string; after_matches:string[]}[];
 }
 
-export interface FintechEconomics {
+export interface TransferEconomics {
   scenarios: {id:string; llm_calls:number; cost_usd:number; estimated_customer_p95_ms:number}[];
   scope: string;
 }
@@ -157,16 +157,18 @@ export interface DashboardSummary {
     biometric_rate?: Rate;
     fraud_typologies?: Partial<Record<FraudTypology, number>>;
   };
-  eval_v1: EvalReport | null;
-  eval_v2: EvalReport | null;
-  unit_economics: {
-    all_traffic_to_llm: CostScenario;
-    two_tier: CostScenario;
-    pricing_assumption: { model: string; tier: string; source: string };
-  } | null;
-  error_counts: { v1: Record<string, number>; v2: Record<string, number> };
-  fintech_eval?: FintechEval | null;
-  fintech_economics?: FintechEconomics | null;
+  eval_report: TransferEvaluation | null;
+  unit_economics: TransferEconomics | null;
+  historical: {
+    baseline_prompt: EvalReport | null;
+    refined_prompt: EvalReport | null;
+    unit_economics: {
+      all_traffic_to_llm: CostScenario;
+      two_tier: CostScenario;
+      pricing_assumption: { model: string; tier: string; source: string };
+    } | null;
+    error_counts: { baseline_prompt: Record<string, number>; refined_prompt: Record<string, number> };
+  };
 }
 
 export interface CaseQueue {

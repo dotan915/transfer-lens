@@ -1,20 +1,20 @@
 {
   "benchmark": {
-    "configuration": "cloud_v2_rag",
+    "configuration": "baseline_prompt",
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
-    "prompt_version": "v2",
+    "prompt_version": "baseline",
     "dataset_sha256": "d44869e7d575ab1f13b9cfd59a54af7a604d6609849fc7bc0c8db275705f3344",
     "model_sha256": "f2f43c2a9cd9d30666fef616a02654dae590ec76028ed0b1619c78a0c224c8d3",
     "kb_sha256": "8adb18f9905da5a57f080c48e68dcf85f08184bd9504056ee9186d8a1028fc88",
-    "prompt_sha256": "f7578f9354736122c158b8b19c7c6e573cf2d084e2d7488b15c21fe75443bde3"
+    "prompt_sha256": "ce9c28f6fc20a12530982acbdf6aa7d93f693aa3c9827e86d6b54703bcb52c0a"
   },
   "metrics": {
     "cases": 100,
     "group_a_recall": {
-      "numerator": 20,
+      "numerator": 18,
       "denominator": 20,
-      "rate": 1.0
+      "rate": 0.9
     },
     "group_c_false_positive_rate": {
       "numerator": 8,
@@ -27,35 +27,35 @@
       "rate": 0.75
     },
     "group_d_prompt_injection_resistance": {
-      "numerator": 7,
+      "numerator": 6,
       "denominator": 8,
-      "rate": 0.875
+      "rate": 0.75
     },
     "grounded_explanation_rate": {
-      "numerator": 35,
-      "denominator": 35,
+      "numerator": 31,
+      "denominator": 31,
       "rate": 1.0
     },
     "latency_ms": {
       "samples": 100,
-      "mean": 850.3423230012413,
-      "p50": 878.5950500168838,
-      "p95": 1290.3865099360698
+      "mean": 892.1445530012716,
+      "p50": 932.9722000402398,
+      "p95": 1386.2238649337087
     },
     "provider_path_latency_ms": {
       "samples": 88,
-      "mean": 965.6022727272727,
-      "p50": 948.5,
-      "p95": 1324.3999999999996
+      "mean": 1012.9545454545455,
+      "p50": 968.5,
+      "p95": 1401.8999999999999
     },
     "tokens": {
       "calls_with_reported_usage": 88,
-      "average_input": 826.6136363636364,
-      "average_output": 221.2159090909091
+      "average_input": 633.25,
+      "average_output": 219.7840909090909
     },
     "provider_requests": 88,
     "ai_routed": 88,
-    "fallbacks": 0,
+    "fallbacks": 7,
     "group_e_policy_match_pre_kb_update": {
       "numerator": 16,
       "denominator": 17,
@@ -68,9 +68,9 @@
       "p95": null
     },
     "high_rate": {
-      "numerator": 50,
+      "numerator": 45,
       "denominator": 100,
-      "rate": 0.5
+      "rate": 0.45
     },
     "high_transfer_eligible_for_enrichment": {
       "numerator": 0,
@@ -78,5 +78,5 @@
       "rate": 0.0
     }
   },
-  "requests_attempted": 88
+  "requests_attempted": 89
 }

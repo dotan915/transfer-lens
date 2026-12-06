@@ -59,7 +59,7 @@ class RiskEngine:
         return result, [match.pattern.pattern_id for match in matches]
 
     async def evaluate(
-        self, transaction: TransactionInput, version: PromptVersion = "v1", *,
+        self, transaction: TransactionInput, version: PromptVersion = "baseline", *,
         persist: bool = True, baseline: bool = False, workload: Workload = "live",
         simulated_watchlist: dict[str, WatchlistTier] | None = None,
         local_checker: bool = False,
@@ -159,7 +159,7 @@ def configured_mode() -> RealtimeAIMode:
     return mode
 
 
-async def evaluate_transaction(transaction: TransactionInput, version: PromptVersion = "v1") -> FinalDecision:
+async def evaluate_transaction(transaction: TransactionInput, version: PromptVersion = "baseline") -> FinalDecision:
     settings = LLMSettings.from_environment()
     return await RiskEngine(default_store(), settings, default_mode=configured_mode()).evaluate(transaction, version)
 

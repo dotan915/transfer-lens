@@ -41,7 +41,7 @@ Giao dịch đi vào trạng thái chặn, có lý do và đường quay lại. 
 </column>
 </columns>
 
-### Risk Ops đưa quyết định duyệt trở lại Watchlist
+### Risk Ops rà soát và duyệt chặn
 
 <columns>
 <column ratio="56">
@@ -54,9 +54,9 @@ Hàng đợi và chi tiết cùng một màn hình để đối chiếu. Vai tr�
 
 ### Risk Ops có thể thử một mẫu mới ở lượt phân tích kế tiếp
 
-[Thử biểu mẫu Kho kịch bản trong Risk Ops](https://tin-hieu-transfer-guard.vercel.app/#risk-ops).
+[Biểu mẫu cập nhật kho kịch bản trong Risk Ops.](https://tin-hieu-transfer-guard.vercel.app/#risk-ops)
 
-**Thiết kế.** Operate Mode dùng hệ thống nhãn và màu nhất quán, chữ Be Vietnam Pro và `tabular-nums` cho số tiền. Mức rủi ro có nhãn văn bản đi kèm màu. Kiểm tra bố cục trên 390 px và 1440 px, công cụ rà soát mã giao diện cho 0 phát hiện trong phiên QA đã ghi.
+**Thiết kế.** Mỗi mức rủi ro có nhãn chữ và màu riêng. Số tiền dùng chữ số có cùng độ rộng trong phông Be Vietnam Pro để dễ đọc theo cột. Kiểm tra ở 390 px và 1440 px. Công cụ rà soát mã giao diện ghi nhận 0 phát hiện.
 
 ## Kịch bản 90 giây kết thúc bằng bằng chứng đo được
 
@@ -64,20 +64,20 @@ Hàng đợi và chi tiết cùng một màn hình để đối chiếu. Vai tr�
 | --- | --- | --- |
 | 0:00–0:15 | Chọn **Giả danh công an → Kiểm tra giao dịch**. | “Ngay trước khi chuyển, người gửi thấy dấu hiệu mạo danh và yêu cầu xác thực mô phỏng.” |
 | 0:15–0:30 | Chọn **Tài khoản chặn cứng A05 → Kiểm tra giao dịch**. Sau đó mở hồ sơ ca mạo danh trong Risk Ops. | “Khi tài khoản khớp danh sách chặn mô phỏng, quyết định được trả tại tầng giao dịch.” |
-| 0:30–0:50 | Dưới vai Maker, bấm **Đề xuất chặn cứng**. Chuyển Checker và bấm **Duyệt chặn cứng**. | “Chuyên viên đề xuất dựa trên bằng chứng. Chỉ sau quyết định của giám sát viên, Watchlist mới áp dụng chặn cứng.” |
+| 0:30–0:50 | Ở vai Chuyên viên, bấm **Đề xuất chặn cứng**. Chuyển sang vai Giám sát viên và bấm **Duyệt chặn cứng**. | “Chuyên viên đề xuất dựa trên bằng chứng. Chỉ sau quyết định của giám sát viên, Watchlist mới áp dụng chặn cứng.” |
 | 0:50–1:00 | Bấm **Tạo mã bàn giao tra soát**, rồi kiểm tra lại cùng tài khoản. | “Mã tra soát lưu dấu vết. Lượt chuyển kế tiếp hiển thị lý do bị chặn.” |
 | 1:00–1:20 | Tạo mẫu giả lập trong **Kho kịch bản**. Dùng cùng cụm từ trên giao dịch mới. | “Mẫu đang hoạt động được truy xuất ở lượt kế tiếp và xuất hiện trong bằng chứng.” |
 | 1:20–1:30 | Mở **Dashboard**, chỉ vào recall, FPR và P95. | “Chúng tôi đo khả năng bắt ca rõ ràng cùng tỷ lệ cảnh báo nhầm và thời gian phản hồi.” |
 
 ## Tài liệu và số liệu từ các bản trước
 
-## Master v2 · Kịch bản demo 90 giây
+## Kịch bản demo 90 giây
 
 | Thời gian | Thao tác | Kết quả cần nhìn thấy |
 | --- | --- | --- |
 | 0–15 giây | Chọn **Lời nhắn ngắn**, kiểm tra bằng đường **Cục bộ** | Luồng nhanh, OTP mô phỏng và mã `RC_TEXT_TOO_SHORT_SKIPPED`. |
 | 15–30 giây | Chọn **Giả danh công an**, kiểm tra rồi mở **Risk Ops** từ kết quả | Mức cao, mã mẫu đã khớp, dấu hiệu sinh trắc học và hồ sơ mới. |
-| 30–55 giây | Maker đề xuất chặn. Chuyển vai trò sang Checker rồi duyệt và tạo mã tra soát | Nhật ký hai vai trò, Watchlist cập nhật, mã tra soát hiển thị. |
+| 30–55 giây | Chuyên viên đề xuất chặn. Chuyển sang vai Giám sát viên rồi duyệt và tạo mã tra soát | Nhật ký hai vai trò, Watchlist cập nhật, mã tra soát hiển thị. |
 | 55–65 giây | Nạp lại **Giả danh công an** và chạy cùng tài khoản | Trạng thái **Đã chặn giao dịch**. |
 | 65–80 giây | Mở **Kho kịch bản**, thêm cụm từ tổng hợp và phân tích ca mới có cùng cụm | Lượt kế tiếp hiển thị mã mẫu vừa thêm. |
 | 80–90 giây | Mở **Dashboard** | So sánh bốn cấu hình, tỷ lệ xác thực và dự phóng chi phí ba kiến trúc. |
@@ -86,7 +86,7 @@ Prototype giữ 5 màn hình 390 × 844 và 3 màn hình 1440 × 900. Sáu lớp
 
 [Mở web](https://tin-hieu-transfer-guard.vercel.app) · [Figma Design](https://www.figma.com/design/bpboVHIzvUMSzVaKEUWO9H) · [Prototype ví](https://www.figma.com/proto/bpboVHIzvUMSzVaKEUWO9H/Tin-Hieu-Transfer-Guard?page-id=0%3A1&node-id=1-33&starting-point-node-id=1%3A33&scaling=scale-down) · [Prototype Risk Ops](https://www.figma.com/proto/bpboVHIzvUMSzVaKEUWO9H/Tin-Hieu-Transfer-Guard?page-id=0%3A1&node-id=1-185&starting-point-node-id=1%3A185&scaling=scale-down)
 
-[Mở Web Demo trên Vercel](https://tin-hieu-transfer-guard.vercel.app) · Chỉ nhập dữ liệu giả lập. Tầng 1 chạy trong trình duyệt và Tầng 2 gọi Groq trên nội dung đã che PII. Hồ sơ demo và Watchlist lưu theo trình duyệt. Dashboard dùng số liệu đánh giá Groq đã đo.
+[Mở bản demo trên Vercel](https://tin-hieu-transfer-guard.vercel.app) · Chỉ nhập dữ liệu giả lập. Bản web chấm điểm giao dịch và truy xuất kho mẫu trong trình duyệt. Khi dùng chế độ kết hợp hoặc kiểm tra tin nhắn, máy chủ gửi nội dung đã che thông tin cá nhân đến DeepSeek Flash. Hồ sơ và danh sách theo dõi lưu trong trình duyệt. Dashboard hiển thị kết quả kiểm thử đã đo bằng Groq.
 
 [File Figma Design](https://www.figma.com/design/bpboVHIzvUMSzVaKEUWO9H) có năm màn hình Mobile và ba màn hình Desktop. Mở [luồng ví điện tử](https://www.figma.com/proto/bpboVHIzvUMSzVaKEUWO9H/Tin-Hieu-Transfer-Guard?page-id=0%3A1&node-id=1-33&starting-point-node-id=1%3A33&scaling=scale-down) để thử cảnh báo và xác minh người nhận. Mở [luồng Risk Ops](https://www.figma.com/proto/bpboVHIzvUMSzVaKEUWO9H/Tin-Hieu-Transfer-Guard?page-id=0%3A1&node-id=1-185&starting-point-node-id=1%3A185&scaling=scale-down) để kiểm tra hồ sơ TH-001, xem xác nhận Watchlist và đi tiếp đến Dashboard. Trạng thái Watchlist trong Figma được trình diễn bằng hộp xác nhận. [Blueprint tám màn hình](../figma_spec/Figma_8_Screens_Blueprint.md)
 
@@ -111,5 +111,5 @@ Thiết kế dùng Be Vietnam Pro, bố cục đọc theo nhiệm vụ, xanh tea
 | 12–27 giây | Bấm **Kiểm tra giao dịch**, mở bằng chứng trong cảnh báo và ghi lại tài khoản giả lập. | Cảnh báo nêu tín hiệu cụ thể và đề nghị xác minh qua kênh đáng tin cậy. |
 | 27–47 giây | Mở **Risk Ops**, chọn hồ sơ vừa phát sinh và bấm xác nhận để thêm Watchlist. | Chuyên viên kiểm tra lại bằng chứng trước khi đưa người nhận vào Watchlist. |
 | 47–65 giây | Về **Mô phỏng**. Chạy lại cùng tài khoản với nội dung giao dịch bình thường. | Lần kiểm tra sau nhận tín hiệu Watchlist từ quyết định đã xác minh. |
-| 65–83 giây | Mở **Dashboard**, chỉ số liệu phiên và cột Baseline, AI v1, AI v2. | Dashboard phản ánh hành động vừa thực hiện và kết quả đánh giá offline. |
+| 65–83 giây | Mở **Dashboard**, chỉ số liệu phiên và bốn cấu hình Rule-only, Local SLM + RAG, Baseline Prompt và Refined Prompt. | Dashboard phản ánh hành động vừa thực hiện và kết quả đánh giá ngoại tuyến. |
 | 83–90 giây | Dừng ở phần chi phí hai tầng. | Tầng 1 giảm tỷ lệ gọi AI. Số liệu trên màn hình là chi phí ước tính. |

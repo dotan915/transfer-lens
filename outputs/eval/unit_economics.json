@@ -1,31 +1,47 @@
 {
+  "scenarios": [
+    {
+      "id": "cloud_only",
+      "llm_calls": 1000000,
+      "cost_usd": 429.85,
+      "estimated_customer_p95_ms": 1252.299,
+      "routing_rate": 1.0
+    },
+    {
+      "id": "two_tier",
+      "llm_calls": 130995,
+      "cost_usd": 56.31,
+      "estimated_customer_p95_ms": 1018.211,
+      "routing_rate": 0.130994526736458
+    },
+    {
+      "id": "three_tier",
+      "llm_calls": 441176,
+      "cost_usd": 189.64,
+      "estimated_customer_p95_ms": 7.464,
+      "routing_rate": 0.4411764705882353
+    }
+  ],
+  "scope": "Ước tính cho 1 triệu giao dịch. Phương án ba tầng dùng tỷ lệ ca HIGH đủ điều kiện trên mẫu giả lập. Scam Checker được tính riêng.",
+  "latency_basis": "Weighted empirical P95 from measured transfer paths; excludes provider pacing, queue delay and cold starts.",
+  "cloud_latency_proxy": "Cloud-only approximated by measured Refined Prompt routed transfer latency including Tier 1.",
+  "async_assumption": "One cloud call per eligible HIGH local transfer. Cost excludes infrastructure and analyst staffing.",
+  "paySim_medium_routing_rate": 0.130994526736458,
+  "synthetic_high_transfer_enrichment": {
+    "numerator": 15,
+    "denominator": 34,
+    "rate": 0.4411764705882353
+  },
+  "cloud_usage_samples": 88,
+  "transfer_latency_samples": {
+    "rule": 34,
+    "cloud": 22,
+    "local": 34
+  },
   "pricing_assumption": {
-    "provider": "groq",
-    "model": "openai/gpt-oss-120b",
-    "source": "https://console.groq.com/docs/models#production-models",
-    "checked_on": "2026-12-04",
-    "tier": "Developer plan text",
     "usd_per_million_input_tokens": 0.33,
-    "usd_per_million_output_tokens": 0.71
-  },
-  "scope": "1,000,000 TRANSFER and CASH_OUT transactions, matching PaySim routing scope.",
-  "latency_assumption": "Approximates provider overhead by subtracting the measured Tier 1-only mean from the mean end-to-end provider path. Excludes rate-limit waits.",
-  "routing_assumption": "Uses validation-selected MEDIUM on the PaySim temporal test split.",
-  "usage_samples": 76,
-  "average_input_tokens": 766.3421052631579,
-  "average_output_tokens": 213.69736842105263,
-  "all_traffic_to_llm": {
-    "transactions": 1000000,
-    "llm_calls": 1000000,
-    "routing_rate": 1.0,
-    "cost_usd": 404.62,
-    "estimated_mean_latency_ms": 1105.45
-  },
-  "two_tier": {
-    "transactions": 1000000,
-    "llm_calls": 130995,
-    "routing_rate": 0.130994526736458,
-    "cost_usd": 53.0,
-    "estimated_mean_latency_ms": 149.1
+    "usd_per_million_output_tokens": 0.71,
+    "verified_on": "2026-12-06",
+    "source": "https://console.groq.com/docs/models#production-models"
   }
 }

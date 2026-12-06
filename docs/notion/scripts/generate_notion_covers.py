@@ -62,11 +62,11 @@ const { randomInt } = require("node:crypto");
     const highCase = button(desktop, /26\.200\.000/).first();
     await highCase.click();
     await button(desktop, "Đề xuất chặn cứng").click();
-    await desktop.getByLabel("Vai trò mô phỏng").selectOption({ label: "Giám sát viên · Checker" });
+    await desktop.getByLabel("Vai trò mô phỏng").selectOption({ label: "Giám sát viên" });
     await button(desktop, "Duyệt chặn cứng").click();
     await button(desktop, "Tạo mã bàn giao tra soát").waitFor();
     await snapshot(desktop, "risk_ops_queue", "main", 0);
-    await desktop.getByLabel("Vai trò mô phỏng").selectOption({ label: "Chuyên viên · Maker" });
+    await desktop.getByLabel("Vai trò mô phỏng").selectOption({ label: "Chuyên viên" });
     await button(desktop, /Kho kịch bản/).click();
     await desktop.getByLabel("Mã mẫu").fill("PAT-DEMO-COVER");
     await desktop.getByLabel("Tiêu đề").fill("Mẫu kiểm thử kho kịch bản");
@@ -129,9 +129,9 @@ def architecture_cover():
     bold = ImageFont.truetype(str(font_dir / "segoeuib.ttf"), 24)
     draw.text((104, 125), "Kiến trúc Transfer Lens", font=title, fill="#F8FAFC")
     nodes = [
-        ("Tầng 1", "Giao dịch và Watchlist", "Chặn theo chính sách"),
+        ("Tầng 1", "Giao dịch và danh sách theo dõi", "Chặn theo quy tắc"),
         ("Local SLM + RAG", "Phân tích tin nhắn cục bộ", "Trả quyết định cho ví"),
-        ("Cloud nền", "Tóm tắt ca HIGH", "Hỗ trợ Risk Ops"),
+        ("Tóm tắt chạy nền", "Dành cho ca rủi ro cao", "Hỗ trợ Risk Ops"),
     ]
     for index, (label, first, second) in enumerate(nodes):
         left = 104 + index * 455
@@ -151,6 +151,19 @@ def render_covers():
     device(main, SHOTS / "user_app_high_risk.png", (77, 40, 248, 522))
     device(main, SHOTS / "risk_ops_queue.png", (348, 62, 1071, 479), clip=(0.02, 0.07, 0.98, 0.84))
     main.save(ASSETS / "cover_main_1500x600.png", optimize=True)
+
+    flow = background()
+    draw = ImageDraw.Draw(flow)
+    font_dir = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    title = ImageFont.truetype(str(font_dir / "segoeuib.ttf"), 31)
+    regular = ImageFont.truetype(str(font_dir / "segoeui.ttf"), 19)
+    draw.text((72, 41), "Từ cảnh báo đến hồ sơ Risk Ops", font=title, fill="#F8FAFC")
+    draw.text((72, 89), "Người gửi xem lý do cảnh báo. Chuyên viên rà soát hồ sơ và đề xuất xử lý.",
+              font=regular, fill="#B9CBDD")
+    device(flow, SHOTS / "user_app_high_risk.png", (70, 126, 221, 424))
+    device(flow, SHOTS / "risk_ops_queue.png", (312, 134, 1112, 416),
+           clip=(0.027, 0.12, 0.975, 0.83))
+    flow.save(ASSETS / "product_flow.png", optimize=True)
     chart_cover("cover_01_discovery.png", PROJECT / "outputs/eda/02_static_rule_gap.png")
     architecture_cover()
 
@@ -159,7 +172,7 @@ def render_covers():
     device(ux, SHOTS / "user_app_hard_block.png", (329, 42, 240, 515))
     device(ux, SHOTS / "risk_ops_queue.png", (595, 77, 835, 453), clip=(0.02, 0.07, 0.98, 0.84))
     ux.save(ASSETS / "cover_03_ux_demo.png", optimize=True)
-    chart_cover("cover_04_eval_economics.png", PROJECT / "outputs/eval/fintech_v3/architecture_comparison_v3.png")
+    chart_cover("cover_04_eval_economics.png", PROJECT / "outputs/eval/architecture_comparison.png")
 
 
 if __name__ == "__main__":

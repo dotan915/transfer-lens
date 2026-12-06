@@ -3,6 +3,6 @@
 \begin{itemize}
   \item Analyzed 6,362,620 simulated PaySim transactions and found that the dataset's default fraud flag caught 16 of 8,213 labeled fraud cases.
   \item Built a Vietnamese transfer simulator and Risk Ops console with TF--IDF retrieval, local logistic regression, maker--checker approvals, and an audit trail for simulated hard blocks.
-  \item Benchmarked four configurations on 100 synthetic Vietnamese cases. The local model with retrieval detected 19 of 20 clear scam cases with 6.58 ms end-to-end pipeline P95 and no API calls in the local configuration.
-  \item Retrieved the expected new pattern in 3 of 3 before-and-after test cases and modeled cost and customer-path latency for three architectures across one million transfers.
+  \item Benchmarked four configurations on 100 synthetic Vietnamese cases. The local model with retrieval detected 19 of 20 clear scam cases with a 6.58 ms P95 pipeline latency and zero external model calls.
+  \item Verified that adding new scam patterns fixed retrieval in all 3 test cases, then estimated model cost and customer-facing latency for three architectures at one million transactions.
 \end{itemize}

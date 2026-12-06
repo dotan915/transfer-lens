@@ -165,12 +165,12 @@
       },
       "requests_attempted": 0
     },
-    "cloud_v1_rag": {
+    "baseline_prompt": {
       "benchmark": {
-        "configuration": "cloud_v1_rag",
+        "configuration": "baseline_prompt",
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
-        "prompt_version": "v1",
+        "prompt_version": "baseline",
         "dataset_sha256": "d44869e7d575ab1f13b9cfd59a54af7a604d6609849fc7bc0c8db275705f3344",
         "model_sha256": "f2f43c2a9cd9d30666fef616a02654dae590ec76028ed0b1619c78a0c224c8d3",
         "kb_sha256": "8adb18f9905da5a57f080c48e68dcf85f08184bd9504056ee9186d8a1028fc88",
@@ -247,12 +247,12 @@
       },
       "requests_attempted": 89
     },
-    "cloud_v2_rag": {
+    "refined_prompt": {
       "benchmark": {
-        "configuration": "cloud_v2_rag",
+        "configuration": "refined_prompt",
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
-        "prompt_version": "v2",
+        "prompt_version": "refined",
         "dataset_sha256": "d44869e7d575ab1f13b9cfd59a54af7a604d6609849fc7bc0c8db275705f3344",
         "model_sha256": "f2f43c2a9cd9d30666fef616a02654dae590ec76028ed0b1619c78a0c224c8d3",
         "kb_sha256": "8adb18f9905da5a57f080c48e68dcf85f08184bd9504056ee9186d8a1028fc88",
@@ -369,7 +369,7 @@
     }
   ],
   "limitations": [
-    "Synthetic set; A–D reused from v1/v2; E is synthetic and not an independent field trial.",
+    "Synthetic set; A–D reused from the 80-case benchmark; E is synthetic and not an independent field trial.",
     "Before/after adaptation measures retrieval and classification on authored examples.",
     "Rule-only includes the existing lightweight PaySim scorer and deterministic policy rules."
   ]

@@ -22,7 +22,7 @@ from src.risk_engine.schemas import (
     ScamPattern, TransactionInput, UserAction,
 )
 from src.risk_engine.tier1_scorer import PROJECT_ROOT, load_model
-from src.risk_engine.tier2_llm import LLMSettings, PromptVersion
+from src.risk_engine.tier2_llm import LLMSettings, normalize_prompt_version
 
 
 class UserActionInput(Contract):
@@ -65,6 +65,23 @@ def _counts_report(directory: Path, name: str) -> dict[str, int]:
         ))
 
 
+def evaluation_reports(reports: Path) -> dict:
+    history = reports / "historical"
+    return {
+        "eval_report": _json_report(reports, "eval_report.json"),
+        "unit_economics": _json_report(reports, "unit_economics.json"),
+        "historical": {
+            "baseline_prompt": _json_report(history, "baseline_prompt_report.json"),
+            "refined_prompt": _json_report(history, "refined_prompt_report.json"),
+            "unit_economics": _json_report(history, "unit_economics.json"),
+            "error_counts": {
+                name: _counts_report(history, f"{name}_errors.csv")
+                for name in ("baseline_prompt", "refined_prompt")
+            },
+        },
+    }
+
+
 def _share(numerator: int, denominator: int) -> dict:
     return {
         "numerator": numerator, "denominator": denominator,
@@ -104,9 +121,7 @@ def create_app(
 ) -> FastAPI:
     store = store or default_store()
     settings = settings or LLMSettings.from_environment()
-    prompt_version: PromptVersion = os.getenv("GUARD_PROMPT_VERSION", "v2")
-    if prompt_version not in {"v1", "v2"}:
-        raise ValueError("GUARD_PROMPT_VERSION must be v1 or v2.")
+    prompt_version = normalize_prompt_version(os.getenv("GUARD_PROMPT_VERSION", "refined"))
     if async_enrichment is None:
         async_enrichment = os.getenv("GUARD_ASYNC_CLOUD_ENRICHMENT") == "1"
     engine = RiskEngine(store, settings, default_mode=configured_mode(), async_enrichment_enabled=async_enrichment)
@@ -222,15 +237,7 @@ def create_app(
         cases, watchlist = store.snapshot()
         return {
             "live": _telemetry(cases, watchlist),
-            "eval_v1": _json_report(reports, "eval_v1_report.json"),
-            "eval_v2": _json_report(reports, "eval_v2_report.json"),
-            "unit_economics": _json_report(reports, "unit_economics.json"),
-            "fintech_eval": _json_report(reports / "fintech_v3", "eval_v3_fintech_report.json"),
-            "fintech_economics": _json_report(reports / "fintech_v3", "unit_economics_v3.json"),
-            "error_counts": {
-                "v1": _counts_report(reports, "v1_error_cases.csv"),
-                "v2": _counts_report(reports, "v2_error_cases.csv"),
-            },
+            **evaluation_reports(reports),
         }
 
     @api.post("/api/cases/{case_id}/dispute-handoff", response_model=CaseRecord)

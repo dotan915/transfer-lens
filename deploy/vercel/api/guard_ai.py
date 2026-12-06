@@ -40,7 +40,7 @@ class handler(BaseHTTPRequestHandler):
         configuration = settings()
         ready = bool(configuration.api_key)
         self._json(200 if ready else 503, {
-            "status": "ok" if ready else "unavailable", "provider": configuration.provider, "prompt_version": "v2",
+            "status": "ok" if ready else "unavailable", "provider": configuration.provider, "prompt_version": "refined",
         })
 
     def do_POST(self):
@@ -78,7 +78,7 @@ class handler(BaseHTTPRequestHandler):
 
         masked = mask_pii(text)
         configuration = settings()
-        assessment = asyncio.run(evaluate_message(masked, configuration, "v2", retrieved_patterns=tuple(context)))
+        assessment = asyncio.run(evaluate_message(masked, configuration, "refined", retrieved_patterns=tuple(context)))
         self._json(200, {
             "result": assessment.result.model_dump() if assessment.result else None,
             "request_sent": assessment.request_sent,

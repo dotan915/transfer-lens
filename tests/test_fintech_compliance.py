@@ -21,7 +21,7 @@ def transfer(**changes):
 
 
 def evaluate(engine, transaction, **options):
-    return asyncio.run(engine.evaluate(transaction, "v2", **options))
+    return asyncio.run(engine.evaluate(transaction, "refined", **options))
 
 
 @pytest.mark.parametrize(("changes", "biometric"), [

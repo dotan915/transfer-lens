@@ -27,7 +27,8 @@ from .schemas import FailureReason, Tier2AIResult, ValidationIssue
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROMPT_DIR = Path(__file__).with_name("prompts")
 Provider = Literal["gemini", "groq", "deepseek", "openai", "mock"]
-PromptVersion = Literal["v1", "v2"]
+PromptVersion = Literal["baseline", "refined"]
+PROMPT_FILES = {"baseline": "scam_guard_baseline.txt", "refined": "scam_guard.txt"}
 DEEPSEEK_MODEL = "deepseek-flash"
 
 
@@ -106,10 +107,22 @@ class AssessmentError(ValueError):
         self.issue = issue
 
 
+def normalize_prompt_version(value: str) -> PromptVersion:
+    aliases = {f"v{index}": name for index, name in enumerate(PROMPT_FILES, start=1)}
+    version = aliases.get(value, value)
+    if version == "baseline":
+        return "baseline"
+    if version == "refined":
+        return "refined"
+    raise ValueError("Choose the baseline or refined prompt.")
+
+
+def prompt_path(version: str) -> Path:
+    return PROMPT_DIR / PROMPT_FILES[normalize_prompt_version(version)]
+
+
 def _prompt(version: PromptVersion) -> str:
-    if version not in {"v1", "v2"}:
-        raise ValueError("Prompt version must be v1 or v2.")
-    return (PROMPT_DIR / f"scam_guard_{version}.txt").read_text(encoding="utf-8")
+    return prompt_path(version).read_text(encoding="utf-8")
 
 
 async def _gemini(settings: LLMSettings, prompt: str, payload: str) -> ProviderResponse:
@@ -250,7 +263,7 @@ def _validated_result(response: ProviderResponse, masked: MaskedMessage) -> Tier
 
 
 async def evaluate_message(
-    masked: MaskedMessage, settings: LLMSettings, version: PromptVersion = "v1",
+    masked: MaskedMessage, settings: LLMSettings, version: PromptVersion = "baseline",
     *, workload: Workload = "live", quota_path: Path = PROJECT_ROOT / "data/llm_quota.sqlite3",
     retrieved_patterns: tuple[dict, ...] = (),
 ) -> Tier2Evaluation:

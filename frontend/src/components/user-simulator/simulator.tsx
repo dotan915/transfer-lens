@@ -24,7 +24,7 @@ function Trace({ decision }: { decision: Decision | null }) {
   return (
     <aside className="trace-panel" aria-label="Phân tích giao dịch">
       <div className="trace-heading"><Activity size={19} /><h2>Phân tích giao dịch</h2></div>
-      <p className="trace-intro">{decision ? `Hồ sơ ${decision.case_id}` : "Chỉ số xuất hiện sau khi bạn kiểm tra."}</p>
+      <p className="trace-intro">{decision ? `Hồ sơ ${decision.case_id}` : "Kết quả sẽ hiện sau khi bạn kiểm tra."}</p>
       <section className="trace-step">
         <div className="trace-label"><Fingerprint size={17} /><h3>Tầng 1</h3></div>
         <div className="trace-score tabular">
@@ -37,7 +37,7 @@ function Trace({ decision }: { decision: Decision | null }) {
           <ul className="trace-signals">{decision.tier1.triggered_signals.map((signal) => (
             <li key={signal}><Check size={13} />{signals[signal] ?? signal}</li>
           ))}</ul>
-        ) : <p className="trace-note">{decision ? "Không có tín hiệu bổ sung." : "Điểm giao dịch và Watchlist"}</p>}
+        ) : <p className="trace-note">{decision ? "Không có tín hiệu bổ sung." : "Điểm giao dịch và danh sách theo dõi"}</p>}
       </section>
       <div className="trace-connector" aria-hidden="true"><ArrowDown size={14} /></div>
       <section className="trace-step trace-step-bottom">
@@ -48,10 +48,10 @@ function Trace({ decision }: { decision: Decision | null }) {
           <div><dt>Thông tin đã che</dt><dd>{decision ? Object.values(decision.masked_counts).reduce((sum, current) => sum + current, 0) : "—"}</dd></div>
           {decision?.inference_path && <div><dt>Đường xử lý</dt><dd>{inferenceLabels[decision.inference_path]}</dd></div>}
           {decision?.fraud_typology && <div><dt>Nhóm tín hiệu</dt><dd>{typologyLabels[decision.fraud_typology]}</dd></div>}
-          {decision?.inference_path === "LOCAL_SLM_RAG_ONPREM" && <div><dt>Gửi tới Cloud LLM trong lượt này</dt><dd>0 byte</dd></div>}
+          {decision?.inference_path === "LOCAL_SLM_RAG_ONPREM" && <div><dt>Dữ liệu gửi ra ngoài</dt><dd>0 byte</dd></div>}
           {decision?.local_slm && <div><dt>Phân loại cục bộ và truy xuất</dt><dd className="tabular">{number(decision.local_slm.latency_ms)} ms</dd></div>}
         </dl>
-        {!!decision?.matched_pattern_ids?.length && <p className="trace-note">Mẫu khớp · {decision.matched_pattern_ids.join(", ")}</p>}
+        {!!decision?.matched_pattern_ids?.length && <p className="trace-note">Mẫu phù hợp · {decision.matched_pattern_ids.join(", ")}</p>}
         {!!decision?.reason_codes?.length && <ul className="trace-signals reason-list">{decision.reason_codes.map(code =>
           <li key={code}><span>{signals[code] ?? code}<small>{code}</small></span></li>)}</ul>}
       </section>
@@ -123,7 +123,7 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
       return;
     }
     if (!isChecker && (!Number.isSafeInteger(Number(draft.amount_vnd)) || Number(draft.amount_vnd) <= 0)) {
-      setError("Nhập số tiền VND nguyên lớn hơn 0.");
+      setError("Nhập số tiền lớn hơn 0 ₫.");
       return;
     }
     working.current = true;
@@ -155,7 +155,7 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
       if (action === "CANCELLED_TRANSFER") resetResult();
       if (action === "PROCEEDED_ANYWAY") setProceeded(true);
       if (action === "REPORTED_FALSE_POSITIVE") setNotice("Đã ghi nhận phản hồi của bạn.");
-      if (action === "REPORTED_SCAM") setNotice("Đã gửi báo cáo đến Risk Ops.");
+      if (action === "REPORTED_SCAM") setNotice("Đã gửi báo cáo cho bộ phận kiểm soát rủi ro.");
     } catch (cause) {
       setError(errorMessage(cause));
     } finally {
@@ -168,26 +168,26 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
   const semanticEvidence = decision?.tier2?.risk_level === decision?.final_risk_level ? decision?.tier2 : null;
   const explanation = blocked ? "Tài khoản khớp danh sách chặn mô phỏng. Giao dịch này đã bị dừng." :
     decision?.tier1.watchlist_tier === "SIMO_WARNING_LIST" ? "Tài khoản có cảnh báo SIMO mô phỏng. Hãy kiểm tra lại người nhận." :
-    decision?.tier1.is_watchlisted ? "Tài khoản này đang nằm trong Watchlist của Risk Ops." :
+    decision?.tier1.is_watchlisted ? "Tài khoản này nằm trong danh sách theo dõi." :
     semanticEvidence?.explanation_vi ?? (decision?.fallback_triggered
       ? "Phân tích tin nhắn tạm thời gián đoạn. Hệ thống đang dùng tín hiệu Tầng 1." :
       decision?.local_slm?.local_risk_level === "HIGH" ? "Nội dung gần với một mẫu lừa đảo trong kho kịch bản." :
-      decision?.tier1.tier1_level !== "LOW" ? "Tầng 1 ghi nhận tín hiệu cần kiểm tra." : "Tin nhắn chưa cung cấp đủ dữ kiện để kết luận.");
+      decision?.tier1.tier1_level !== "LOW" ? "Hệ thống phát hiện dấu hiệu cần kiểm tra." : "Tin nhắn chưa cung cấp đủ dữ kiện để kết luận.");
 
   return (
     <>
       <header className="page-head">
         <div><h1>Mô phỏng chuyển tiền</h1><p>Thử một giao dịch hoặc kiểm tra tin nhắn đáng ngờ.</p></div>
-        <span className="demo-label"><Shield size={14} /> Môi trường demo</span>
+        
       </header>
       <div className="sim-grid">
         <aside className="scenario-panel" aria-label="Kịch bản mẫu">
           <div className="scenario-head"><h2>Kịch bản mẫu</h2><p>Chọn để điền sẵn thông tin.</p></div>
-          <label className="form-field demo-mode"><span>Đường xử lý chuyển tiền</span>
+          <label className="form-field demo-mode"><span>Cách phân tích giao dịch</span>
             <select value={draft.realtime_ai_mode ?? "LOCAL_SLM_ONLY"} disabled={busy}
               onChange={(event) => { resetResult(); edit({realtime_ai_mode:event.target.value as Draft["realtime_ai_mode"]}); }}>
-              <option value="LOCAL_SLM_ONLY">Cục bộ · Local SLM + RAG</option>
-              <option value="HYBRID_CLOUD_LLM">Hybrid · Cloud LLM</option>
+              <option value="LOCAL_SLM_ONLY">Phân tích cục bộ</option>
+              <option value="HYBRID_CLOUD_LLM">Kết hợp mô hình trực tuyến</option>
             </select>
           </label>
           <div className="scenario-list">
@@ -203,7 +203,7 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
               );
             })}
           </div>
-          <p className="scenario-note"><LockKeyhole size={15} /> Chỉ nhập thông tin giả lập trong bản demo.</p>
+          <p className="scenario-note"><LockKeyhole size={15} /> Chỉ nhập thông tin giả lập.</p>
         </aside>
 
         <section className="phone" aria-label="Ví mô phỏng">
@@ -216,22 +216,22 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
             <div className="phone-body result-body">
               <div className={`result-intro tone-${isSuccess ? "low" : decision.final_risk_level.toLowerCase()}`}>
                 <span className="result-icon"><Icon size={25} /></span>
-                <h2 ref={resultHeading} tabIndex={-1}>{blocked ? "Đã chặn giao dịch" : isSuccess ? "Chuyển tiền thành công" : riskLabels[decision.final_risk_level]}</h2>
+                <h2 ref={resultHeading} tabIndex={-1}>{blocked ? "Đã chặn giao dịch" : isSuccess ? "Đã chuyển tiền mô phỏng" : riskLabels[decision.final_risk_level]}</h2>
                 <p>{isSuccess ? `${money(Number(draft.amount_vnd))} · Giao dịch mô phỏng` : explanation}</p>
               </div>
               {isSuccess && !decision.ai_attempted && <p className="receipt-note"><Check size={16} />
-                {decision.local_slm ? "Đã kiểm tra bằng mô hình cục bộ" : "Tầng 1 duyệt nhanh, bỏ qua Cloud LLM"}</p>}
+                {decision.local_slm ? "Đã kiểm tra bằng mô hình cục bộ" : "Qua kiểm tra ban đầu"}</p>}
               {!isChecker && !blocked && <p className="policy-badge"><Fingerprint size={15} />
                 {decision.auth_requirement === "BIOMETRIC_REQUIRED" ? "Sinh trắc học · Mô phỏng QĐ 2345" : "OTP tiêu chuẩn · Mô phỏng"}
               </p>}
               {decision.tier1.watchlist_tier && <p className="policy-badge"><ListChecks size={15} />{watchlistLabels[decision.tier1.watchlist_tier]}</p>}
-              {decision.reason_codes?.includes("RC_COP_NAME_MISMATCH") && <p className="policy-badge"><CircleAlert size={15} />Tên người nhận lệch · CoP mô phỏng</p>}
+              {decision.reason_codes?.includes("RC_COP_NAME_MISMATCH") && <p className="policy-badge"><CircleAlert size={15} />Tên người nhận không khớp</p>}
               {!isSuccess && !!semanticEvidence?.evidence_quotes.length && <div className="evidence">
                 <h3>Trích dẫn từ tin nhắn</h3>
                 <ul>{semanticEvidence.evidence_quotes.map((quote) => <li key={quote}>“{quote}”</li>)}</ul>
               </div>}
               {isChecker && <div className="evidence">
-                <h3><LockKeyhole size={15} /> Bản đã che PII</h3>
+                <h3><LockKeyhole size={15} /> Bản đã che thông tin cá nhân</h3>
                 <MaskedText value={decision.masked_text} />
               </div>}
               {!isSuccess && (
@@ -239,7 +239,7 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
                   semanticEvidence?.recommended_action_vi ?? "Xác minh người nhận qua kênh đáng tin cậy trước khi chuyển."}</p>
               )}
               {isHigh && <button type="button" className="case-link" onClick={() => showCase(decision.case_id)}>
-                Đã chuyển hồ sơ vào Risk Ops <ChevronRight size={15} />
+                Xem hồ sơ tại Risk Ops <ChevronRight size={15} />
               </button>}
               {!isChecker && isHigh && !isSuccess && !blocked && <label className="confirmation">
                 <input type="checkbox" checked={checked} onChange={(event) => setChecked(event.target.checked)} />
@@ -257,10 +257,10 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
                       {isHigh ? "Hủy giao dịch" : "Quay lại kiểm tra"}
                     </Button>
                     <Button className="action secondary" variant="outline" onClick={() => record("PROCEEDED_ANYWAY")} disabled={busy || blocked || (isHigh && !checked)}>
-                      {isHigh ? "Vẫn chuyển sau xác minh" : "Vẫn tiếp tục chuyển"}
+                      {isHigh ? "Tiếp tục sau khi xác minh" : "Tiếp tục chuyển"}
                     </Button>
                     <Button variant="link" className="safe-report" onClick={() => record("REPORTED_FALSE_POSITIVE")} disabled={busy || !!notice}>
-                      Báo giao dịch an toàn
+                      Báo cảnh báo nhầm
                     </Button>
                   </>}
               </div>
@@ -282,7 +282,7 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
                   value={draft.message_text} onChange={(event) => edit({ message_text: event.target.value })} disabled={busy} />
               </label>
               <label className="form-field">
-                <span>{isChecker ? "Tài khoản đích nếu có" : "Tài khoản người nhận"}</span>
+                <span>{isChecker ? "Tài khoản người nhận (nếu có)" : "Tài khoản người nhận"}</span>
                 <input type="text" inputMode="numeric" maxLength={16} pattern="[0-9]{8,16}" required={!isChecker}
                   placeholder="Nhập 8–16 chữ số" value={draft.recipient_account} onChange={(event) => edit({ recipient_account: event.target.value })} disabled={busy} />
               </label>
@@ -297,19 +297,19 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
                   <label className="form-field"><span>Giờ</span>
                     <input type="number" min={0} max={23} required value={draft.hour} onChange={(event) => edit({ hour: Number(event.target.value) })} disabled={busy} />
                   </label>
-                  <label className="form-field"><span>Lượt trong 1 giờ</span>
+                  <label className="form-field"><span>Số giao dịch trong 1 giờ</span>
                     <input type="number" min={0} required value={draft.recent_tx_count_1h} onChange={(event) => edit({ recent_tx_count_1h: Number(event.target.value) })} disabled={busy} />
                   </label>
                   <label className="confirmation"><input type="checkbox" checked={draft.is_new_recipient} onChange={(event) => edit({ is_new_recipient: event.target.checked })} disabled={busy} /> Người nhận mới</label>
-                  <label className="form-field"><span>Lũy kế ngày gồm lượt này</span>
+                  <label className="form-field"><span>Tổng tiền chuyển trong ngày</span>
                     <input type="number" min={0} step={1} value={draft.daily_cumulative_amount_vnd ?? ""}
                       onChange={(event) => edit({daily_cumulative_amount_vnd:event.target.value ? Number(event.target.value) : undefined})} disabled={busy} />
                   </label>
-                  <label className="form-field"><span>Lượt trước sát ngưỡng</span>
+                  <label className="form-field"><span>Số giao dịch trước đó sát ngưỡng</span>
                     <input type="number" min={0} step={1} value={draft.recent_near_threshold_tx_count ?? 0}
                       onChange={(event) => edit({recent_near_threshold_tx_count:Number(event.target.value)})} disabled={busy} />
                   </label>
-                  <label className="form-field"><span>Đối chiếu tên · CoP mô phỏng</span>
+                  <label className="form-field"><span>Đối chiếu tên người nhận</span>
                     <select value={draft.recipient_name_match_status ?? "EXACT_MATCH"} disabled={busy}
                       onChange={(event) => edit({recipient_name_match_status:event.target.value as Draft["recipient_name_match_status"]})}>
                       <option value="EXACT_MATCH">Khớp</option><option value="PARTIAL_MISMATCH">Lệch một phần</option><option value="NO_MATCH">Không khớp</option>
@@ -319,7 +319,7 @@ export function Simulator({ showCase }: { showCase: (id: string) => void }) {
                     onChange={(event) => edit({is_new_device:event.target.checked})} /> Thiết bị mới</label>
                 </div>
               </details>}
-              <p className="privacy-note"><LockKeyhole size={15} /> Hệ thống che PII trước khi phân tích bằng AI.</p>
+              <p className="privacy-note"><LockKeyhole size={15} /> Hệ thống che thông tin cá nhân trước khi phân tích tin nhắn.</p>
               {error && <p className="form-error" role="alert">{error}</p>}
               <Button className="action primary" type="submit" disabled={busy}><ShieldCheck />{busy ? "Đang kiểm tra…" : isChecker ? "Phân tích tin nhắn" : "Kiểm tra giao dịch"}</Button>
             </form>

@@ -14,14 +14,14 @@ export const statusLabels: Record<CaseStatus, string> = {
   LOGGED: "Đã ghi nhận",
   UNDER_REVIEW: "Đang rà soát",
   PENDING_SUPERVISOR_APPROVAL: "Chờ giám sát duyệt",
-  CONFIRMED_SCAM_WATCHLIST: "Đã thêm Watchlist",
+  CONFIRMED_SCAM_WATCHLIST: "Đã thêm vào danh sách theo dõi",
   CONFIRMED_HARD_BLACKLIST: "Đã duyệt chặn cứng",
   FALSE_POSITIVE_CLEARED: "Đã gỡ cảnh báo nhầm",
   DISPUTE_HANDED_OFF: "Đã tạo mã bàn giao",
 };
 
 export const signals: Record<string, string> = {
-  WATCHLIST_MATCH: "Khớp Watchlist",
+  WATCHLIST_MATCH: "Khớp danh sách theo dõi",
   PAYSIM_MODEL_ELEVATED: "Điểm PaySim vượt ngưỡng",
   NEW_RECIPIENT: "Người nhận mới",
   HIGH_RECENT_ACTIVITY: "Tần suất giao dịch cao",
@@ -29,7 +29,7 @@ export const signals: Record<string, string> = {
   RC_A05_HARD_BLOCK: "Khớp danh sách A05 mô phỏng",
   RC_SUPERVISOR_HARD_BLOCK: "Giám sát viên đã duyệt chặn mô phỏng",
   RC_SIMO_WARNING: "Cảnh báo SIMO mô phỏng",
-  RC_INTERNAL_WATCHLIST: "Khớp Watchlist nội bộ",
+  RC_INTERNAL_WATCHLIST: "Khớp danh sách theo dõi nội bộ",
   RC_SMURFING_2345: "Nhiều giao dịch sát ngưỡng",
   RC_BIOMETRIC_STEPUP_2345: "Yêu cầu sinh trắc học mô phỏng",
   RC_COP_NAME_MISMATCH: "Tên người nhận lệch khi đối chiếu",
@@ -39,38 +39,38 @@ export const signals: Record<string, string> = {
   RC_RAG_PATTERN_MATCH: "Khớp mẫu trong kho kịch bản",
   RC_AI_APP_SCAM_DETECTED: "AI ghi nhận dấu hiệu lừa đảo",
   RC_AI_INSUFFICIENT_CONTEXT: "Thiếu dữ kiện để kết luận",
-  RC_AI_TIMEOUT_FALLBACK: "AI quá thời gian phản hồi",
+  RC_AI_TIMEOUT_FALLBACK: "Mô hình phản hồi quá thời hạn",
   RC_AI_RESPONSE_FALLBACK: "Dùng kết quả dự phòng",
 };
 
 export const eventLabels: Record<string, string> = {
   CANCELLED_TRANSFER: "Người dùng hủy giao dịch",
   PROCEEDED_ANYWAY: "Người dùng tiếp tục chuyển",
-  REPORTED_FALSE_POSITIVE: "Người dùng báo giao dịch an toàn",
+  REPORTED_FALSE_POSITIVE: "Người dùng báo cảnh báo nhầm",
   REPORTED_SCAM: "Người dùng báo lừa đảo",
   CONFIRMED_SCAM: "Risk Ops xác nhận lừa đảo",
   FALSE_POSITIVE: "Risk Ops đánh dấu cảnh báo nhầm",
   EVALUATED: "Tạo kết quả đánh giá",
   START_REVIEW: "Bắt đầu rà soát",
   MARK_FALSE_POSITIVE: "Xác nhận cảnh báo nhầm",
-  ADD_INTERNAL_WATCHLIST: "Xác nhận và thêm Watchlist",
+  ADD_INTERNAL_WATCHLIST: "Xác nhận và thêm vào danh sách theo dõi",
   PROPOSE_HARD_BLACKLIST: "Đề xuất chặn cứng",
   APPROVE_HARD_BLACKLIST: "Giám sát viên duyệt chặn cứng",
   CREATE_DISPUTE_HANDOFF: "Tạo mã bàn giao mô phỏng",
-  ENRICHMENT_STARTED: "Bắt đầu tóm tắt nền",
-  ENRICHMENT_COMPLETED: "Tóm tắt nền hoàn tất",
-  ENRICHMENT_FAILED: "Tóm tắt nền gián đoạn",
+  ENRICHMENT_STARTED: "Bắt đầu tạo tóm tắt",
+  ENRICHMENT_COMPLETED: "Đã tạo tóm tắt",
+  ENRICHMENT_FAILED: "Tạo tóm tắt gián đoạn",
 };
 
 export const inferenceLabels = {
   TIER1_ONLY: "Chỉ Tầng 1", LOCAL_SLM_RAG_ONPREM: "Mô hình cục bộ + kho mẫu",
-  CLOUD_LLM_RAG_SYNC: "Cloud LLM + kho mẫu", FALLBACK_TIER1: "Dự phòng Tầng 1",
+  CLOUD_LLM_RAG_SYNC: "Mô hình trực tuyến + kho mẫu", FALLBACK_TIER1: "Dự phòng Tầng 1",
 };
 
 export const watchlistLabels = {
   A05_HARD_BLACKLIST: "A05 · Mô phỏng",
   SIMO_WARNING_LIST: "SIMO · Mô phỏng",
-  INTERNAL_WATCHLIST: "Watchlist nội bộ",
+  INTERNAL_WATCHLIST: "Danh sách theo dõi nội bộ",
   SUPERVISOR_HARD_BLACKLIST: "Chặn nội bộ · Mô phỏng",
 };
 

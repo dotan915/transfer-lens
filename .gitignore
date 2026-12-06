@@ -26,3 +26,14 @@ __pycache__/
 # Editors and operating system files
 .DS_Store
 Thumbs.db
+
+# Local agent settings and working notes
+.claude/
+.cursor/
+.codex/
+.agents/
+CLAUDE.md
+AGENTS.md
+*Plan*.md
+*For-Agent*.md
+Ban-giao-*.md

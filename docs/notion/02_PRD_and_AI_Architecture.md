@@ -47,7 +47,7 @@ Cloud đồng bộ trong **Hybrid** được dùng cho ca đủ điều kiện k
 | Khớp danh sách chặn mô phỏng | Kiểm tra trước bước xác thực và phân tích văn bản | `HARD_BLOCK`, lý do và nguồn danh sách. |
 | SIMO, CoP hoặc dấu hiệu hành vi | Hợp nhất tín hiệu cảnh báo, đối chiếu tên và rủi ro giao dịch | Cảnh báo mềm hoặc mức cao theo chính sách, kèm lý do. |
 | Nội dung chuyển tiền dưới 15 ký tự | Chạy tầng giao dịch, bỏ qua bước đọc văn bản | Trả quyết định Tầng 1 và mã bỏ qua. |
-| APP có đủ tín hiệu | Local + RAG mặc định. Hybrid hoặc Scam Checker dùng văn bản đã che | Chỉ rõ lý do, mã mẫu hoặc bằng chứng. Hồ sơ HIGH xuất hiện ở Risk Ops. |
+| APP có đủ tín hiệu | Local SLM + RAG mặc định. Hybrid hoặc Scam Checker dùng văn bản đã che | Chỉ rõ lý do, mã mẫu hoặc bằng chứng. Hồ sơ HIGH xuất hiện ở Risk Ops. |
 | Cloud quá hạn hoặc trả sai hợp đồng | Giữ hành vi dự phòng theo môi trường sử dụng | Hướng dẫn người dùng theo kết quả còn lại và ghi mã fallback. |
 
 Xác thực sinh trắc học mô phỏng áp dụng nếu giao dịch vượt 10 triệu, tổng ngày gồm giao dịch hiện tại vượt 20 triệu, hoặc thiết bị mới, sau kiểm tra chặn cứng. Giao dịch lặp sát ngưỡng là một quy tắc hành vi của demo.
@@ -593,7 +593,7 @@ JSON Schema được xuất từ Pydantic · FinalDecision
 | `RC_A05_HARD_BLOCK` | Khớp danh sách chặn A05 giả lập. |
 | `RC_SUPERVISOR_HARD_BLOCK` | Khớp chặn nội bộ đã được giám sát viên duyệt. |
 | `RC_SIMO_WARNING` | Khớp danh sách cảnh báo SIMO giả lập. |
-| `RC_INTERNAL_WATCHLIST` | Khớp Watchlist nội bộ. |
+| `RC_INTERNAL_WATCHLIST` | Khớp danh sách theo dõi nội bộ. |
 | `RC_SMURFING_2345` | Giao dịch lặp sát ngưỡng. |
 | `RC_BIOMETRIC_STEPUP_2345` | Yêu cầu sinh trắc học mô phỏng. |
 | `RC_COP_NAME_MISMATCH` | Lệch tên người nhận. |
@@ -608,7 +608,7 @@ JSON Schema được xuất từ Pydantic · FinalDecision
 </toggle>
 
 <toggle heading="h3" color="gray_bg">
-Diff hành vi prompt v1 → v2
+Khác biệt giữa Baseline Prompt và Refined Prompt
 
 ```diff
   Cùng taxonomy phân loại và đầu ra JSON.
@@ -627,7 +627,7 @@ Theo dõi recall ở ca rõ ràng, FPR trên nhóm hợp lệ và độ trễ P9
 
 ## Tài liệu và số liệu từ các bản trước
 
-## Master v2 · Đặc tả hành vi và tiêu chí nghiệm thu
+## Đặc tả hành vi và tiêu chí nghiệm thu
 
 **Quyết định sản phẩm.** Luồng chuyển tiền mặc định phân loại nội bộ bằng TF–IDF và Logistic Regression kết hợp truy xuất mẫu. Người gửi nhận quyết định ngay sau khi tầng nội bộ xử lý. Phân tích Cloud sử dụng ngữ cảnh đã che và có hai đường vào đồng bộ là Hybrid do người thử chọn và Scam Checker. Tóm tắt cho Risk Ops có thể chạy nền trên FastAPI khi cấu hình bật tính năng.
 
@@ -684,7 +684,7 @@ Giao dịch hoặc tin nhắn → Che PII → Tầng 1 và Watchlist
   Hành động và phản hồi → Dashboard
 ```
 
-Tầng 1 dùng tín hiệu số tiền, loại giao dịch, thời điểm và hành vi có sẵn. Điểm Tầng 1 mang ý nghĩa xếp hạng rủi ro. AI đọc văn bản đã che và trả đầu ra theo schema. Chỉ hiển thị trích dẫn nếu khớp nội dung đã che. Lỗi nhà cung cấp hoặc đầu ra sai cấu trúc kích hoạt đường lui. Quyết định của Tầng 1 vẫn được bảo toàn khi AI đề xuất mức thấp hơn.
+Tầng 1 dùng tín hiệu số tiền, loại giao dịch, thời điểm và hành vi có sẵn. Điểm Tầng 1 mang ý nghĩa xếp hạng rủi ro. AI đọc văn bản đã che và trả đầu ra theo schema. Chỉ hiển thị trích dẫn nếu khớp nội dung đã che. Lỗi dịch vụ mô hình hoặc đầu ra sai cấu trúc kích hoạt đường lui. Quyết định của Tầng 1 vẫn được bảo toàn khi AI đề xuất mức thấp hơn.
 
 | Mức | Phản ứng sản phẩm | Hành động của người dùng hoặc Risk Ops |
 | --- | --- | --- |
@@ -716,4 +716,4 @@ Che PII trước khi gửi văn bản ra nhà cung cấp. Dùng mã đối chi�
 
 ## So What
 
-Đo Recall cùng False Positive Rate, tỷ lệ người dùng xử lý được cảnh báo, thời gian hoàn thành và chi phí. Chạy Shadow Mode trước khi thử nghiệm tác động của cảnh báo lên hành vi thật. [Kết quả và kế hoạch pilot](04_AI_Eval_Unit_Economics_Dashboard.md)
+Đo Recall cùng Tỷ lệ cảnh báo nhầm, tỷ lệ người dùng xử lý được cảnh báo, thời gian hoàn thành và chi phí. Chạy Shadow Mode trước khi thử nghiệm tác động của cảnh báo lên hành vi thật. [Kết quả và kế hoạch pilot](04_AI_Eval_Unit_Economics_Dashboard.md)

@@ -23,9 +23,9 @@
   --uncertain: #395979;
   --uncertain-soft: #ebf2f9;
   --chart-baseline: #586d7c;
-  --chart-v1: #35728e;
-  --chart-v2: #087a6a;
-  --chart-cloud-v2: #7c5231;
+  --chart-prompt-baseline: #35728e;
+  --chart-local: #087a6a;
+  --chart-prompt-refined: #7c5231;
   --radius: 8px;
 }
 

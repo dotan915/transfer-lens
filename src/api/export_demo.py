@@ -2,7 +2,7 @@
 
 import json
 
-from src.api.main import _counts_report, _json_report
+from src.api.main import evaluation_reports
 from src.risk_engine.local_slm_classifier import LocalSLMClassifier
 from src.risk_engine.rag_retriever import PatternLibrary, SEED_PATH
 from src.risk_engine.tier1_scorer import (
@@ -40,17 +40,7 @@ def main() -> None:
             "new_recipient_points": NEW_RECIPIENT_POINTS,
             "recent_activity_points": FREQUENT_ACTIVITY_POINTS,
         },
-        "reports": {
-            "eval_v1": _json_report(report_dir, "eval_v1_report.json"),
-            "eval_v2": _json_report(report_dir, "eval_v2_report.json"),
-            "unit_economics": _json_report(report_dir, "unit_economics.json"),
-            "fintech_eval": _json_report(report_dir / "fintech_v3", "eval_v3_fintech_report.json"),
-            "fintech_economics": _json_report(report_dir / "fintech_v3", "unit_economics_v3.json"),
-            "error_counts": {
-                "v1": _counts_report(report_dir, "v1_error_cases.csv"),
-                "v2": _counts_report(report_dir, "v2_error_cases.csv"),
-            },
-        },
+        "reports": evaluation_reports(report_dir),
     }
     destination = PROJECT_ROOT / "frontend/src/lib/demo-data.json"
     destination.write_text(json.dumps(payload, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")

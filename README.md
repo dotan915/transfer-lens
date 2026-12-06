@@ -2,11 +2,11 @@
 
 AI Scam & Suspicious Transfer Guard là dự án mô phỏng cách ví điện tử Việt Nam cảnh báo trước khi chuyển tiền, kiểm tra tin nhắn đáng ngờ và xử lý hồ sơ qua hai vai trò Risk Ops.
 
-## Master v2 · Lõi Fintech
+## Cách hệ thống xử lý giao dịch
 
-Lõi mới có bộ phân loại văn bản cục bộ, kho mẫu truy xuất TF-IDF cập nhật khi đang chạy, mã lý do, quy tắc xác thực mô phỏng và tuyến duyệt Maker–Checker. Các tài khoản A05, SIMO và Watchlist, bước xác thực sinh trắc học và mã bàn giao tra soát trong bản này đều dùng dữ liệu mô phỏng.
+Hệ thống có bộ phân loại văn bản cục bộ, kho mẫu truy xuất TF-IDF cập nhật khi đang chạy, mã lý do, quy tắc xác thực mô phỏng và tuyến duyệt Maker–Checker. Các tài khoản A05, SIMO và Watchlist, bước xác thực sinh trắc học và mã bàn giao tra soát trong bản này đều dùng dữ liệu mô phỏng.
 
-Chạy từ thư mục gốc bằng Python trong môi trường dự án. Cả hai lệnh minh họa dưới đây dùng Mock Mode cho mọi nhánh cần nhà cung cấp.
+Chạy từ thư mục gốc bằng Python trong môi trường dự án. Hai lệnh minh họa dùng phản hồi mô phỏng khi cần phân tích tin nhắn.
 
 ```powershell
 python -m src.risk_engine.pipeline --mode LOCAL_SLM_ONLY
@@ -16,13 +16,11 @@ python -m pytest -q
 
 Luồng chuyển tiền của profile `LOCAL_SLM_ONLY` không gọi nhà cung cấp đồng bộ. Bật `GUARD_ASYNC_CLOUD_ENRICHMENT=1` để FastAPI đưa ca HIGH đủ điều kiện vào bước tóm tắt Cloud sau phản hồi. Nhật ký hồ sơ lưu trong bộ lưu trữ demo JSON. Đặt hai giá trị riêng cho `GUARD_RISK_ANALYST_TOKEN` và `GUARD_RISK_SUPERVISOR_TOKEN` trên máy chủ nếu cần xác thực hai vai trò qua API.
 
-[Bộ 100 ca v3](data/golden_test_set_v3.csv) thêm nhóm giả lập E01–E20 cho xác thực, CoP, danh sách mô phỏng và thích ứng kho mẫu. [Bộ 80 ca đã duyệt](data/golden_test_set.csv) là nguồn cho các báo cáo lịch sử. [Tham chiếu xác thực từ Bảo hiểm Tiền gửi Việt Nam](https://www.div.gov.vn/gia-tang-bao-mat-va-an-toan-cho-khach-hang-su-dung-dich-vu-ngan-hang-so) · [Confirmation of Payee của PSR](https://www.psr.org.uk/our-work/app-scams/confirmation-of-payee/)
-
-Dự án demo đánh giá rủi ro giao dịch ví điện tử và tin nhắn đáng ngờ. Môi trường demo sử dụng dữ liệu giả lập.
+[Bộ 100 ca](data/transfer_scenarios.csv) thêm nhóm giả lập E01–E20 cho xác thực, CoP, danh sách mô phỏng và thích ứng kho mẫu. [Bộ 80 ca đã duyệt](data/golden_test_set.csv) là nguồn cho các báo cáo lịch sử. [Tham chiếu xác thực từ Bảo hiểm Tiền gửi Việt Nam](https://www.div.gov.vn/gia-tang-bao-mat-va-an-toan-cho-khach-hang-su-dung-dich-vu-ngan-hang-so) · [Confirmation of Payee của PSR](https://www.psr.org.uk/our-work/app-scams/confirmation-of-payee/)
 
 ## Bản demo đã triển khai
 
-[Mở Transfer Lens trên Vercel](https://tin-hieu-transfer-guard.vercel.app). Bản Master v2 chấm điểm giao dịch, phân loại văn bản cục bộ và truy xuất kho mẫu ngay trong trình duyệt. Hybrid và Scam Checker dùng DeepSeek Flash qua máy chủ với nội dung đã che PII. Hồ sơ, kho mẫu và Watchlist của bản public lưu trong trình duyệt. Làm giàu nền là chế độ riêng của FastAPI. Dashboard giữ kết quả benchmark lịch sử đã đo bằng Groq GPT-OSS 120B.
+[Mở Transfer Lens trên Vercel](https://tin-hieu-transfer-guard.vercel.app). Bản web chấm điểm giao dịch, phân loại văn bản cục bộ và truy xuất kho mẫu ngay trong trình duyệt. Hybrid và Scam Checker dùng DeepSeek Flash qua máy chủ với nội dung đã che PII. Hồ sơ, kho mẫu và Watchlist của bản công khai lưu trong trình duyệt. Tạo tóm tắt chạy nền là chế độ riêng của FastAPI. Dashboard giữ kết quả benchmark lịch sử đã đo bằng Groq GPT-OSS 120B.
 
 [Bản demo dự phòng trên ChatGPT Sites](https://tin-hieu-transfer-guard.workspace-664634.chatgpt.site) dùng bộ phân tích giả lập trong trình duyệt và yêu cầu tài khoản ChatGPT chủ sở hữu.
 
@@ -58,7 +56,7 @@ Tải [PaySim từ Kaggle](https://www.kaggle.com/datasets/ealaxi/paysim1), gi�
 .\.venv\Scripts\python.exe -m src.data_eda.analyze_paysim
 ```
 
-Kết quả gồm `eda_summary.json`, bốn biểu đồ và mô hình Tầng 1 trong `outputs/eda/`. Mô hình chỉ dùng loại giao dịch, số tiền và giờ mô phỏng. Ngưỡng được chọn trên tập validation theo thời gian và báo cáo trên tập test tách riêng. Điểm mô hình dùng cho demo PaySim, theo đơn vị giả lập, và chưa được hiệu chỉnh để dùng trên giao dịch VND thực tế.
+Kết quả gồm `eda_summary.json`, bốn biểu đồ và mô hình Tầng 1 trong `outputs/eda/`. Mô hình chỉ dùng loại giao dịch, số tiền và giờ mô phỏng. Ngưỡng được chọn trên tập xác thực theo thời gian và báo cáo trên tập kiểm thử tách riêng. Điểm mô hình dùng cho demo PaySim, theo đơn vị giả lập, và chưa được hiệu chỉnh để dùng trên giao dịch VND thực tế.
 
 ## Chạy thử bộ chấm điểm
 
@@ -78,29 +76,29 @@ Lệnh trên chạy Mock Mode với một tin nhắn giả lập. Trên luồng 
 
 Khi dùng demo, kết quả AI hợp lệ của cùng tin nhắn đã che PII và cùng phiên bản prompt có thể dùng lại trong 7 ngày. Luồng chuyển tiền rủi ro thấp bỏ qua Gemini. Khi hết lượt hoặc đang chờ giữa hai lượt gọi, ứng dụng dùng kết quả Tầng 1. Đặt `LLM_PROVIDER=mock` để chạy demo ngoại tuyến.
 
-Chạy hoặc tiếp tục đánh giá bằng cùng một lệnh:
+Dùng lệnh sau để chạy hoặc tiếp tục bộ đánh giá.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.eval.run_eval --version v1
+.\.venv\Scripts\python.exe -m src.eval.run_eval --version baseline
 ```
 
-Sau mỗi ca hoàn tất, chương trình lưu tiến độ và bỏ qua ca đó khi chạy tiếp. `outputs/eval/eval_v1_progress.json` cho biết số ca đã xử lý và thời điểm có thể tiếp tục. Báo cáo tổng hợp v1 chỉ xuất khi đủ 80 ca.
+Sau mỗi ca hoàn tất, chương trình lưu tiến độ và bỏ qua ca đó khi chạy tiếp. `outputs/eval/historical/baseline_prompt_progress.json` cho biết số ca đã xử lý và thời điểm có thể tiếp tục. Báo cáo tổng hợp chỉ được ghi khi đủ 80 ca.
 
 ## Dùng Groq với GPT-OSS 120B
 
-Trong `.env`, đặt `LLM_PROVIDER=groq` và lưu khóa Groq vào `LLM_GROQ_API_KEY`. Kết quả đánh giá Groq nằm tại `outputs/eval/groq/`. Hai phiên bản prompt dùng cùng model và cùng bộ ca. Chạy lại lệnh đánh giá với `--version v1` hoặc `--version v2` sẽ tiếp tục các ca chưa được lưu.
+Trong `.env`, đặt `LLM_PROVIDER=groq` và lưu khóa Groq vào `LLM_GROQ_API_KEY`. Kết quả đánh giá Groq nằm tại `outputs/eval/historical/groq/`. Hai phiên bản prompt dùng cùng mô hình và cùng bộ ca. Chạy lại lệnh đánh giá với `--version baseline` hoặc `--version refined` sẽ tiếp tục các ca chưa được lưu.
 
 Bộ đánh giá giãn cách các lượt gọi Groq và tuân theo thời gian chờ do API trả về. Xem hạn mức của tài khoản tại [GroqCloud Limits](https://console.groq.com/settings/limits).
 
-Để tái lập đánh giá Master v2, dùng `python -m src.eval.fintech_eval --cloud --max-requests 200` từ thư mục gốc sau khi cấu hình Groq. Lệnh xử lý bốn cấu hình trên bộ 100 ca, giữ checkpoint từng ca và lưu báo cáo vào `outputs/eval/fintech_v3`. Chạy `python -m src.eval.fintech_economics` khi đủ kết quả để xuất dự phóng và biểu đồ ba kiến trúc.
+Để tái lập đánh giá 100 ca, dùng `python -m src.eval.fintech_eval --cloud --max-requests 200` từ thư mục gốc sau khi cấu hình Groq. Lệnh xử lý bốn cấu hình trên bộ 100 ca, lưu từng ca để chạy tiếp và ghi báo cáo vào `outputs/eval`. Chạy `python -m src.eval.fintech_economics` khi đủ kết quả để xuất dự phóng và biểu đồ ba kiến trúc.
 
 ## Dùng DeepSeek Flash
 
 Đặt `LLM_PROVIDER=deepseek` và `LLM_DEEPSEEK_API_KEY` trong tệp `.env` cục bộ. Mặc định dùng `deepseek-flash` với JSON Output. [Tài liệu DeepSeek](https://api-docs.deepseek.com/guides/json_mode/)
 
-## Kiểm tra thiết kế
+## Thiết kế và kiểm thử giao diện
 
-Impeccable được cài ở phạm vi dự án. Trong Codex, mở **Settings → Hooks** để xem cấu hình Impeccable. Xem [thiết kế](DESIGN.md), [kiểm thử Web App](docs/UI_QA.md) và [đặc tả 8 màn hình Figma](docs/figma_spec/Figma_8_Screens_Blueprint.md).
+Chạy `npx impeccable detect frontend/src/` từ thư mục gốc. Xem [thiết kế](DESIGN.md), [kiểm thử Web App](docs/UI_QA.md) và [đặc tả 8 màn hình Figma](docs/figma_spec/Figma_8_Screens_Blueprint.md).
 
 ## Chạy web demo Transfer Lens
 
@@ -116,9 +114,9 @@ Set-Location frontend
 npm run dev
 ```
 
-Mở [Transfer Lens](http://localhost:3000) hoặc [Swagger](http://localhost:8000/docs). API mặc định dùng prompt v2. Để dùng cấu hình nhà cung cấp trong `.env`, bỏ biến `LLM_PROVIDER` của phiên PowerShell trước khi mở API. Khi cần kết nối từ một miền khác, thêm origin chính xác vào `GUARD_CORS_ORIGINS`.
+Mở [Transfer Lens](http://localhost:3000) hoặc [Swagger](http://localhost:8000/docs). API mặc định dùng Refined Prompt. Để dùng cấu hình nhà cung cấp trong `.env`, bỏ biến `LLM_PROVIDER` của phiên PowerShell trước khi mở API. Khi cần kết nối từ một miền khác, thêm origin chính xác vào `GUARD_CORS_ORIGINS`.
 
-Để trình diễn vòng lặp, dùng kịch bản **Giả danh công an** rồi mở hồ sơ trong Risk Ops. Ở vai Maker, chọn **Đề xuất chặn cứng**. Chuyển sang vai Checker, duyệt đề xuất rồi thử lại đúng tài khoản để xem trạng thái chặn. Dashboard cập nhật dữ liệu của phiên.
+Để trình diễn vòng lặp, dùng kịch bản **Giả danh công an** rồi mở hồ sơ trong Risk Ops. Ở vai **Chuyên viên**, chọn **Đề xuất chặn cứng**. Chuyển sang vai **Giám sát viên**, duyệt đề xuất rồi thử lại đúng tài khoản để xem trạng thái chặn. Dashboard cập nhật dữ liệu của phiên.
 
 ## Xuất bản web demo tĩnh
 

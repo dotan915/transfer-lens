@@ -11,7 +11,7 @@ from .rag_retriever import PatternLibrary, STRONG_SIMILARITY
 from .schemas import LocalSLMResult, ScamPattern
 
 
-# Curated seeds for the MVP model. The evaluation CSV is never read here.
+# Training patterns are kept separate from the evaluation set.
 CLEAN_TRAINING_MESSAGES = (
     "Tiền ăn tối chia theo hóa đơn đã kiểm tra",
     "Đóng học phí kỳ mới theo thông báo chính thức của trường",

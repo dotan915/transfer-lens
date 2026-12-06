@@ -24,15 +24,15 @@ def test_resume_uses_saved_cases_and_pauses_at_daily_limit(tmp_path, monkeypatch
     monkeypatch.setattr("src.risk_engine.tier2_llm._gemini", provider)
     monkeypatch.setattr("src.eval.run_eval.default_store", lambda: CaseStore(tmp_path / "data"))
     report_dir = tmp_path / "reports"
-    first = asyncio.run(run(settings(2), "v1", 1, report_dir))
-    second = asyncio.run(run(settings(2), "v1", 20, report_dir))
+    first = asyncio.run(run(settings(2), "baseline", 1, report_dir))
+    second = asyncio.run(run(settings(2), "baseline", 20, report_dir))
     assert first["completed_cases"] == 1
     assert first["paused_reason"] == "run_budget"
     assert second["completed_cases"] == 2
     assert second["paused_reason"] == "daily_quota"
     assert second["retry_at_utc"]
     assert len(requests) == len(set(requests)) == 2
-    assert not (report_dir / "eval_v1_report.json").exists()
+    assert not (report_dir / "baseline_prompt_report.json").exists()
 
 
 def test_eval_records_503_and_stops_after_two_consecutive_provider_failures(tmp_path, monkeypatch):
@@ -44,7 +44,7 @@ def test_eval_records_503_and_stops_after_two_consecutive_provider_failures(tmp_
 
     monkeypatch.setattr("src.risk_engine.tier2_llm._gemini", provider)
     monkeypatch.setattr("src.eval.run_eval.default_store", lambda: CaseStore(tmp_path / "data"))
-    report = asyncio.run(run(settings(5), "v1", 20, tmp_path / "reports"))
+    report = asyncio.run(run(settings(5), "baseline", 20, tmp_path / "reports"))
     assert report["completed_cases"] == 2
     assert report["provider_requests_saved"] == 2
     assert report["paused_reason"] == "provider_error"

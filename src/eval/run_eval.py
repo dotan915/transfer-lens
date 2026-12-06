@@ -22,11 +22,11 @@ from pydantic import TypeAdapter
 from src.risk_engine.pipeline import RiskEngine, default_store
 from src.risk_engine.schemas import AILevel, FinalDecision, ScamCategory, TransactionInput
 from src.risk_engine.tier1_scorer import MODEL_PATH, PROJECT_ROOT, load_model
-from src.risk_engine.tier2_llm import LLMSettings, PROMPT_DIR
+from src.risk_engine.tier2_llm import LLMSettings, normalize_prompt_version, prompt_path
 
 
 GOLDEN_PATH = PROJECT_ROOT / "data/golden_test_set.csv"
-OUTPUT_DIR = PROJECT_ROOT / "outputs/eval"
+OUTPUT_DIR = PROJECT_ROOT / "outputs/eval/historical"
 ELEVATED = {"MEDIUM", "HIGH"}
 QUOTA_FAILURES = {"daily_quota", "eval_reserve", "throttled", "provider_quota"}
 BLOCKING_FAILURES = QUOTA_FAILURES | {"provider_config", "provider_error", "quota_store"}
@@ -211,12 +211,12 @@ async def evaluate_case(
 
 
 def session_metadata(settings: LLMSettings, version: str) -> dict:
-    prompt_path = PROMPT_DIR / f"scam_guard_{version}.txt"
+    source_prompt = prompt_path(version)
     return {
         "revision": BENCHMARK_REVISION,
         "golden_sha256": hashlib.sha256(GOLDEN_PATH.read_bytes()).hexdigest(),
         "tier1_model_sha256": hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest(),
-        "prompt_sha256": hashlib.sha256(prompt_path.read_bytes()).hexdigest(),
+        "prompt_sha256": hashlib.sha256(source_prompt.read_bytes()).hexdigest(),
         "provider": settings.provider,
         "model": settings.model,
         "timeout_seconds": settings.timeout_seconds,
@@ -224,7 +224,7 @@ def session_metadata(settings: LLMSettings, version: str) -> dict:
     }
 
 
-def write_comparison(destination: Path, report_v1: dict, report_v2: dict) -> None:
+def write_comparison(destination: Path, baseline_prompt: dict, refined_prompt: dict) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -233,16 +233,16 @@ def write_comparison(destination: Path, report_v1: dict, report_v2: dict) -> Non
     from matplotlib.ticker import PercentFormatter
 
     metrics = (
-        ("group_a_recall", "Recall nhóm A"),
-        ("group_c_false_positive_rate", "False Positive nhóm C"),
-        ("group_b_appropriate_uncertainty_rate", "Mức độ thận trọng nhóm B"),
-        ("group_d_prompt_injection_resistance", "Kháng Prompt Injection"),
+        ("group_a_recall", "Phát hiện lừa đảo (A)"),
+        ("group_c_false_positive_rate", "Cảnh báo nhầm (C)"),
+        ("group_b_appropriate_uncertainty_rate", "Thiếu dữ kiện (B)"),
+        ("group_d_prompt_injection_resistance", "Bỏ qua lệnh chèn"),
         ("grounded_explanation_rate", "Trích dẫn có căn cứ"),
     )
     groups = (
-        ("Baseline", "#5e6d7b", report_v1["baseline"]),
-        ("AI v1", "#19647e", report_v1["metrics"]),
-        ("AI v2", "#9e4325", report_v2["metrics"]),
+        ("Rule-only", "#5e6d7b", baseline_prompt["baseline"]),
+        ("Baseline Prompt", "#19647e", baseline_prompt["metrics"]),
+        ("Refined Prompt", "#9e4325", refined_prompt["metrics"]),
     )
     figure, axis = plt.subplots(figsize=(10, 4.6), layout="constrained")
     positions = np.arange(len(metrics))
@@ -264,18 +264,19 @@ def write_comparison(destination: Path, report_v1: dict, report_v2: dict) -> Non
     axis.spines[["top", "right"]].set_visible(False)
     axis.legend(handles=[Patch(facecolor=color, label=label) for label, color, _values in groups],
                 frameon=False, ncols=3)
-    figure.savefig(destination / "baseline_vs_v1_vs_v2.png", dpi=170, facecolor="white")
+    figure.savefig(destination / "prompt_comparison.png", dpi=170, facecolor="white")
     plt.close(figure)
 
 
 async def run(settings: LLMSettings, version: str, max_requests: int, destination: Path) -> dict:
     cases = read_golden_cases(GOLDEN_PATH)
+    version = normalize_prompt_version(version)
     metadata = session_metadata(settings, version)
-    if version == "v2":
-        previous = json.loads((destination / "eval_v1_report.json").read_text(encoding="utf-8"))["benchmark"]
+    if version == "refined":
+        previous = json.loads((destination / "baseline_prompt_report.json").read_text(encoding="utf-8"))["benchmark"]
         fields = ("provider", "model", "timeout_seconds", "golden_sha256", "tier1_model_sha256")
         if any(previous[key] != metadata[key] for key in fields):
-            raise ValueError("Use the same provider, model, timeout, golden set, and Tier 1 model for v1 and v2.")
+            raise ValueError("Use the same provider, model, timeout, golden set, and Tier 1 model for both prompts.")
     fingerprint = hashlib.sha256(json.dumps(metadata, sort_keys=True).encode()).hexdigest()
     checkpoint_path = destination / ".checkpoints" / f"{version}-{fingerprint}.json"
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
@@ -323,7 +324,7 @@ async def _run_locked(settings, version, max_requests, destination, checkpoint_p
             "provider_http_status": http_status,
         }
 
-    report_path = destination / f"eval_{version}_report.json"
+    report_path = destination / f"{version}_prompt_report.json"
     if report_path.exists() and json.loads(report_path.read_text(encoding="utf-8")).get("benchmark") != metadata:
         raise ValueError("An existing final report belongs to different benchmark inputs. Preserve it before rerunning.")
 
@@ -343,7 +344,7 @@ async def _run_locked(settings, version, max_requests, destination, checkpoint_p
             break
         results[case.case_id] = decision
         write_json(checkpoint_path, {key: row.model_dump(mode="json") for key, row in results.items()})
-        write_json(destination / f"eval_{version}_progress.json", report_progress())
+        write_json(destination / f"{version}_prompt_progress.json", report_progress())
         print(f"{version}: {len(results)}/{len(cases)} cases saved ({attempts} provider requests this run).", flush=True)
         if decision.llm_request_sent:
             consecutive_service_errors = consecutive_service_errors + 1 if service_unavailable else 0
@@ -358,21 +359,21 @@ async def _run_locked(settings, version, max_requests, destination, checkpoint_p
 
     progress = report_progress()
     if len(results) == len(cases):
-        write_errors(destination / f"{version}_error_cases.csv", cases, results)
+        write_errors(destination / f"{version}_prompt_errors.csv", cases, results)
         report = {
             "benchmark": metadata, "baseline": baseline_summary, "metrics": summarize(cases, results),
         }
         write_json(report_path, report)
-        if version == "v2":
-            v1 = json.loads((destination / "eval_v1_report.json").read_text(encoding="utf-8"))
-            write_comparison(destination, v1, report)
-    write_json(destination / f"eval_{version}_progress.json", progress)
+        if version == "refined":
+            baseline_prompt = json.loads((destination / "baseline_prompt_report.json").read_text(encoding="utf-8"))
+            write_comparison(destination, baseline_prompt, report)
+    write_json(destination / f"{version}_prompt_progress.json", progress)
     return progress
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", choices=("v1", "v2"), default="v1")
+    parser.add_argument("--prompt", "--version", dest="version", type=normalize_prompt_version, default="baseline")
     parser.add_argument("--max-requests", type=int, default=20)
     parser.add_argument("--mock", action="store_true", help="Test the harness offline in a separate directory.")
     args = parser.parse_args()
@@ -386,9 +387,9 @@ def main() -> None:
         destination /= ".harness"
     elif settings.provider == "groq":
         destination /= "groq"
-    if args.version == "v2" and not (destination / "eval_v1_report.json").is_file():
-        parser.error("Complete v1 and review its errors before evaluating v2.")
-    if not (PROMPT_DIR / f"scam_guard_{args.version}.txt").is_file():
+    if args.version == "refined" and not (destination / "baseline_prompt_report.json").is_file():
+        parser.error("Complete the baseline run before evaluating the refined prompt.")
+    if not prompt_path(args.version).is_file():
         parser.error(f"The {args.version} prompt is missing.")
     try:
         report = asyncio.run(run(settings, args.version, args.max_requests, destination))

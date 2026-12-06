@@ -9,8 +9,8 @@ from src.risk_engine.tier1_scorer import PROJECT_ROOT
 
 
 EDA_PATH = PROJECT_ROOT / "outputs/eda/eda_summary.json"
-EVAL_PATH = PROJECT_ROOT / "outputs/eval/eval_v2_report.json"
-OUTPUT_PATH = PROJECT_ROOT / "outputs/eval/unit_economics.json"
+EVAL_PATH = PROJECT_ROOT / "outputs/eval/historical/refined_prompt_report.json"
+OUTPUT_PATH = PROJECT_ROOT / "outputs/eval/historical/unit_economics.json"
 TRANSACTIONS = 1_000_000
 PRICING = {
     ("gemini", "gemini-3.5-flash-lite"): {
@@ -30,21 +30,21 @@ PRICING = {
 }
 
 
-def project(eda: dict, eval_v2: dict) -> dict:
-    benchmark = eval_v2["benchmark"]
-    if benchmark["version"] != "v2":
-        raise ValueError("Use the completed v2 benchmark for unit economics.")
+def project(eda: dict, refined_report: dict) -> dict:
+    benchmark = refined_report["benchmark"]
+    if benchmark["version"] != "refined":
+        raise ValueError("Use the completed refined-prompt benchmark for unit economics.")
     provider_model = benchmark["provider"], benchmark["model"]
     if provider_model not in PRICING:
         raise ValueError("The measured provider and model must match the verified pricing reference.")
     pricing = {"provider": provider_model[0], "model": provider_model[1], **PRICING[provider_model]}
-    metrics = eval_v2["metrics"]
+    metrics = refined_report["metrics"]
     if metrics["cases"] != 80 or not metrics["tokens"]["calls_with_reported_usage"]:
-        raise ValueError("Unit economics requires the complete real v2 report with measured token usage.")
+        raise ValueError("Unit economics requires the complete real refined-prompt report with measured token usage.")
     measured_rate = eda["q5_tier1_tradeoff"]["recommended_medium"]["test"]["routing_rate"]
     average_input = metrics["tokens"]["average_input"]
     average_output = metrics["tokens"]["average_output"]
-    tier1_latency = eval_v2["baseline"]["latency_ms"]["mean"]
+    tier1_latency = refined_report["baseline"]["latency_ms"]["mean"]
     provider_path_latency = metrics["provider_path_latency_ms"]["mean"]
     provider_increment = max(0, provider_path_latency - tier1_latency)
     cost_per_request = (
@@ -83,10 +83,10 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
     args = parser.parse_args()
     if not args.eval.is_file():
-        parser.error("Complete the real v2 benchmark before projecting costs.")
+        parser.error("Complete the real refined-prompt benchmark before projecting costs.")
     eda = json.loads(args.eda.read_text(encoding="utf-8"))
-    eval_v2 = json.loads(args.eval.read_text(encoding="utf-8"))
-    write_json(args.output, project(eda, eval_v2))
+    refined_report = json.loads(args.eval.read_text(encoding="utf-8"))
+    write_json(args.output, project(eda, refined_report))
     print(f"Wrote {args.output}")
 
 

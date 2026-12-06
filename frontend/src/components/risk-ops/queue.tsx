@@ -89,7 +89,7 @@ export function RiskOps({ initialCase, openSimulator }: { initialCase: string | 
   return (
     <>
       <header className="page-head">
-        <div><h1>Risk Ops</h1><p>Rà soát bằng chứng, xử lý hồ sơ và cập nhật Watchlist.</p></div>
+        <div><h1>Risk Ops</h1><p>Rà soát bằng chứng, xử lý hồ sơ và cập nhật danh sách theo dõi.</p></div>
         <Button variant="outline" className="refresh-button" onClick={() => setRefresh((value) => value + 1)}><RotateCw /> Làm mới</Button>
       </header>
       <div className="ops-workbar">
@@ -99,8 +99,8 @@ export function RiskOps({ initialCase, openSimulator }: { initialCase: string | 
         </div>
         <label className="form-field"><span>Vai trò mô phỏng</span><select value={actor} disabled={busy}
           onChange={event => {resetFeedback();setActor(event.target.value as ActorRole);}}>
-          <option value="RISK_ANALYST">Chuyên viên · Maker</option>
-          <option value="RISK_SUPERVISOR">Giám sát viên · Checker</option>
+          <option value="RISK_ANALYST">Chuyên viên</option>
+          <option value="RISK_SUPERVISOR">Giám sát viên</option>
         </select></label>
       </div>
       {section === "kb" ? <Patterns actor={actor} /> : <>
@@ -156,22 +156,22 @@ export function RiskOps({ initialCase, openSimulator }: { initialCase: string | 
               <section className="detail-section">
                 <h3><BookOpenCheck size={17} /> Bằng chứng Tầng 2</h3>
                 <p className="ops-summary">{active.decision.tier2?.ops_summary_vi ||
-                  (active.decision.fallback_triggered ? "Tầng 2 tạm gián đoạn. Hồ sơ giữ mức Tầng 1." : "Hồ sơ được đưa lên từ tín hiệu Tầng 1.")}</p>
+                  (active.decision.fallback_triggered ? "Phân tích tin nhắn tạm gián đoạn. Hồ sơ dùng kết quả kiểm tra ban đầu." : "Hồ sơ được tạo từ kết quả kiểm tra ban đầu.")}</p>
                 {active.decision.async_ops_enrichment_status && active.decision.async_ops_enrichment_status !== "DISABLED" &&
-                  <p>Tóm tắt nền · {{QUEUED:"Chờ xử lý",RUNNING:"Đang chạy",COMPLETED:"Đã xong",FAILED:"Gián đoạn"}[active.decision.async_ops_enrichment_status]}</p>}
+                  <p>Tóm tắt hồ sơ · {{QUEUED:"Chờ xử lý",RUNNING:"Đang tạo",COMPLETED:"Đã tạo",FAILED:"Gián đoạn"}[active.decision.async_ops_enrichment_status]}</p>}
                 {active.async_ops_summary_vi && <p className="ops-summary">{active.async_ops_summary_vi}</p>}
                 {!!active.decision.tier2?.evidence_quotes.length && (
                   <ul className="ops-quotes">{active.decision.tier2.evidence_quotes.map((quote) => <li key={quote}>“{quote}”</li>)}</ul>
                 )}
                 {active.decision.masked_text && <details className="scenario-settings">
-                  <summary>Đọc tin nhắn đã che PII</summary><p className="masked-text">{active.decision.masked_text}</p>
+                  <summary>Nội dung đã che thông tin cá nhân</summary><p className="masked-text">{active.decision.masked_text}</p>
                 </details>}
               </section>
               <section className="detail-section">
                 <h3>Lịch sử người nhận</h3>
                 {active.recipient_history.length ? <ul className="compact-history">{active.recipient_history.map((entry) => (
                   <li key={entry.case_id}><strong>{entry.case_id}</strong><span>{riskLabels[entry.risk_level]}</span><time>{time(new Date(entry.created_at))}</time></li>
-                ))}</ul> : <p>Chưa có giao dịch trước đó trong phiên demo.</p>}
+                ))}</ul> : <p>Chưa có giao dịch trước đó trong phiên mô phỏng.</p>}
               </section>
               {!!(active.audit_log?.length || active.history.length) && <section className="detail-section">
                 <h3>Nhật ký hồ sơ</h3>
@@ -188,14 +188,14 @@ export function RiskOps({ initialCase, openSimulator }: { initialCase: string | 
                 <div>
                   {active.status === "OPEN" && <Button variant="outline" onClick={() => decide("START_REVIEW")} disabled={busy}>Bắt đầu rà soát</Button>}
                   {active.transaction.recipient_account && <>
-                    <Button className="action primary" onClick={() => decide("ADD_INTERNAL_WATCHLIST")} disabled={busy}><Check /> Thêm Watchlist</Button>
+                    <Button className="action primary" onClick={() => decide("ADD_INTERNAL_WATCHLIST")} disabled={busy}><Check /> Thêm vào danh sách theo dõi</Button>
                     <Button variant="outline" onClick={() => decide("PROPOSE_HARD_BLACKLIST")} disabled={busy}>Đề xuất chặn cứng</Button>
                   </>}
                   <Button variant="outline" className="action secondary" onClick={() => decide("MARK_FALSE_POSITIVE")} disabled={busy}><X /> Cảnh báo nhầm</Button>
                 </div>
               </div>}
               {active.status === "PENDING_SUPERVISOR_APPROVAL" && <div className="ops-actions">
-                <p>Chờ giám sát viên duyệt. Đề xuất chưa thay đổi Watchlist.</p>
+                <p>Chờ giám sát viên duyệt trước khi áp dụng chặn.</p>
                 {actor === "RISK_SUPERVISOR" && <Button className="action primary" onClick={() => decide("APPROVE_HARD_BLACKLIST")} disabled={busy}>Duyệt chặn cứng</Button>}
               </div>}
               {actor === "RISK_SUPERVISOR" && ["CONFIRMED_SCAM","CONFIRMED_SCAM_WATCHLIST","CONFIRMED_HARD_BLACKLIST"].includes(active.status) &&
@@ -206,13 +206,13 @@ export function RiskOps({ initialCase, openSimulator }: { initialCase: string | 
         </section>
       </div>
       <section className="content-panel watchlist">
-        <div className="panel-head"><div className="with-icon"><ListChecks size={19} /><h2>Watchlist</h2></div><span className="count-label">{queue ? `${queue.watchlist.length} tài khoản` : "—"}</span></div>
+        <div className="panel-head"><div className="with-icon"><ListChecks size={19} /><h2>Danh sách theo dõi</h2></div><span className="count-label">{queue ? `${queue.watchlist.length} tài khoản` : "—"}</span></div>
         {queue?.watchlist.length ? <div className="plain-table"><table>
           <thead><tr><th scope="col">Tài khoản</th><th scope="col">Nguồn</th><th scope="col">Hồ sơ</th></tr></thead>
           <tbody>{queue.watchlist.map((entry) => (
             <tr key={entry.recipient_account}><td className="tabular">{entry.recipient_account}</td><td>{watchlistLabels[entry.tier ?? "INTERNAL_WATCHLIST"]}</td><td>{entry.case_id || "—"}</td></tr>
           ))}</tbody>
-        </table></div> : <p className="table-empty">Chưa có tài khoản trong Watchlist.</p>}
+        </table></div> : <p className="table-empty">Danh sách theo dõi chưa có tài khoản.</p>}
       </section>
       </>}
     </>
