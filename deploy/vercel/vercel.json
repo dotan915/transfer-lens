@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node expand-site.cjs",
+  "outputDirectory": "public",
+  "functions": {
+    "api/guard_ai.py": {
+      "includeFiles": "src/risk_engine/prompts/scam_guard_v2.txt",
+      "maxDuration": 20
+    }
+  }
+}

@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+pydantic
+python-dotenv
+fastapi
+uvicorn[standard]
+pytest
+google-genai
+httpx
+openai

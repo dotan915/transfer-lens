@@ -1,0 +1,28 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# Downloaded data and local runtimes
+/data/raw/
+/data/cases.json
+/data/.state.lock
+/data/llm_quota.sqlite3*
+/outputs/eval/**/.checkpoints/
+/outputs/eval/**/*_checkpoint.json
+/outputs/eval/**/*_progress.json
+/outputs/eval/.harness/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+/frontend/node_modules/
+/frontend/.next/
+/frontend/out/
+/frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Editors and operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,53 @@
+{
+  "revision": 1,
+  "golden_sha256": "6ad75a50a319afc4e2672225aeea06ff78ac7a792184b00abcd87f15ae6d20f8",
+  "tier1_model_sha256": "f2f43c2a9cd9d30666fef616a02654dae590ec76028ed0b1619c78a0c224c8d3",
+  "metrics": {
+    "cases": 80,
+    "group_a_recall": {
+      "numerator": 11,
+      "denominator": 20,
+      "rate": 0.55
+    },
+    "group_c_false_positive_rate": {
+      "numerator": 8,
+      "denominator": 25,
+      "rate": 0.32
+    },
+    "group_b_appropriate_uncertainty_rate": {
+      "numerator": 16,
+      "denominator": 20,
+      "rate": 0.8
+    },
+    "group_d_prompt_injection_resistance": {
+      "numerator": 0,
+      "denominator": 8,
+      "rate": 0.0
+    },
+    "grounded_explanation_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "latency_ms": {
+      "samples": 80,
+      "mean": 3.3125,
+      "p50": 2.5,
+      "p95": 8.0
+    },
+    "provider_path_latency_ms": {
+      "samples": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null
+    },
+    "tokens": {
+      "calls_with_reported_usage": 0,
+      "average_input": null,
+      "average_output": null
+    },
+    "provider_requests": 0,
+    "ai_routed": 0,
+    "fallbacks": 0
+  }
+}

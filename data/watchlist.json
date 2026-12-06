@@ -1,0 +1,28 @@
+[
+  {
+    "recipient_account": "000000000001",
+    "source": "DEMO_SEED"
+  },
+  {
+    "recipient_account": "000000000002",
+    "source": "DEMO_SEED"
+  },
+  {
+    "recipient_account": "000000002001",
+    "source": "DEMO_SEED",
+    "tier": "A05_HARD_BLACKLIST",
+    "simulated": true
+  },
+  {
+    "recipient_account": "000000002002",
+    "source": "DEMO_SEED",
+    "tier": "SIMO_WARNING_LIST",
+    "simulated": true
+  },
+  {
+    "recipient_account": "000000002003",
+    "source": "DEMO_SEED",
+    "tier": "INTERNAL_WATCHLIST",
+    "simulated": true
+  }
+]

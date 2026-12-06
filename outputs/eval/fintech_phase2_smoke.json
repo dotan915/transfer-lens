@@ -1,0 +1,10 @@
+{
+  "scope": "Warm local-only smoke test with three repeated synthetic transfers. Timing covers the Python engine in the local process; no HTTP, persistence, cold start, external API or accuracy measurement.",
+  "samples": 75,
+  "pipeline_p95_ms": 12.553,
+  "local_classifier_with_rag_p95_ms": 2.452,
+  "rag_p95_ms": 1.251,
+  "cloud_calls": 0,
+  "python_tests_passed": 37,
+  "frontend_production_build": "passed"
+}

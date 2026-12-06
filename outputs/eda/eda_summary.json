@@ -1,0 +1,903 @@
+{
+  "source": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+  "source_file": "paysim.csv",
+  "input_transactions": 6362620,
+  "eligible_transactions": 2770409,
+  "eligible_share_of_all_transactions": 0.4354195284332555,
+  "fraud_cases": 8213,
+  "amount_unit": "PaySim simulated amount",
+  "q1_by_type": {
+    "CASH_IN": {
+      "transactions": 1399284,
+      "fraud_cases": 0,
+      "fraud_rate": 0.0,
+      "fraud_amount": 0.0
+    },
+    "CASH_OUT": {
+      "transactions": 2237500,
+      "fraud_cases": 4116,
+      "fraud_rate": 0.0018395530726256983,
+      "fraud_amount": 5989202243.83
+    },
+    "DEBIT": {
+      "transactions": 41432,
+      "fraud_cases": 0,
+      "fraud_rate": 0.0,
+      "fraud_amount": 0.0
+    },
+    "PAYMENT": {
+      "transactions": 2151495,
+      "fraud_cases": 0,
+      "fraud_rate": 0.0,
+      "fraud_amount": 0.0
+    },
+    "TRANSFER": {
+      "transactions": 532909,
+      "fraud_cases": 4097,
+      "fraud_rate": 0.007687991758442811,
+      "fraud_amount": 6067213184.01
+    }
+  },
+  "q2_static_rule": {
+    "true_positive": 16,
+    "false_positive": 0,
+    "false_negative": 8197,
+    "true_negative": 6354407,
+    "recall": 0.0019481310118105442,
+    "missed_fraud_amount": 11978629864.15
+  },
+  "q3_amount_and_hour": {
+    "TRANSFER": {
+      "amount_percentiles": {
+        "clean": {
+          "p50": 486521.91,
+          "p75": 972733.64,
+          "p90": 1771407.87,
+          "p95": 2646555.8,
+          "p99": 10000000.0
+        },
+        "fraud": {
+          "p50": 445705.76,
+          "p75": 1534985.07,
+          "p90": 4565651.64,
+          "p95": 8098658.15,
+          "p99": 10000000.0
+        }
+      },
+      "by_hour": [
+        {
+          "hour": 0,
+          "transactions": 6217,
+          "clean_transactions": 6067,
+          "fraud_cases": 150,
+          "fraud_rate": 0.024127392633102783
+        },
+        {
+          "hour": 1,
+          "transactions": 2107,
+          "clean_transactions": 1929,
+          "fraud_cases": 178,
+          "fraud_rate": 0.08448030374940674
+        },
+        {
+          "hour": 2,
+          "transactions": 666,
+          "clean_transactions": 480,
+          "fraud_cases": 186,
+          "fraud_rate": 0.27927927927927926
+        },
+        {
+          "hour": 3,
+          "transactions": 348,
+          "clean_transactions": 185,
+          "fraud_cases": 163,
+          "fraud_rate": 0.46839080459770116
+        },
+        {
+          "hour": 4,
+          "transactions": 235,
+          "clean_transactions": 98,
+          "fraud_cases": 137,
+          "fraud_rate": 0.5829787234042553
+        },
+        {
+          "hour": 5,
+          "transactions": 259,
+          "clean_transactions": 76,
+          "fraud_cases": 183,
+          "fraud_rate": 0.7065637065637066
+        },
+        {
+          "hour": 6,
+          "transactions": 387,
+          "clean_transactions": 208,
+          "fraud_cases": 179,
+          "fraud_rate": 0.4625322997416021
+        },
+        {
+          "hour": 7,
+          "transactions": 1048,
+          "clean_transactions": 884,
+          "fraud_cases": 164,
+          "fraud_rate": 0.15648854961832062
+        },
+        {
+          "hour": 8,
+          "transactions": 2643,
+          "clean_transactions": 2459,
+          "fraud_cases": 184,
+          "fraud_rate": 0.06961785849413545
+        },
+        {
+          "hour": 9,
+          "transactions": 25203,
+          "clean_transactions": 25032,
+          "fraud_cases": 171,
+          "fraud_rate": 0.006784906558743007
+        },
+        {
+          "hour": 10,
+          "transactions": 36042,
+          "clean_transactions": 35855,
+          "fraud_cases": 187,
+          "fraud_rate": 0.005188391321236336
+        },
+        {
+          "hour": 11,
+          "transactions": 37393,
+          "clean_transactions": 37231,
+          "fraud_cases": 162,
+          "fraud_rate": 0.00433236167197069
+        },
+        {
+          "hour": 12,
+          "transactions": 41173,
+          "clean_transactions": 41005,
+          "fraud_cases": 168,
+          "fraud_rate": 0.004080343914701382
+        },
+        {
+          "hour": 13,
+          "transactions": 40187,
+          "clean_transactions": 40015,
+          "fraud_cases": 172,
+          "fraud_rate": 0.004279991041879215
+        },
+        {
+          "hour": 14,
+          "transactions": 37789,
+          "clean_transactions": 37614,
+          "fraud_cases": 175,
+          "fraud_rate": 0.004630977268517293
+        },
+        {
+          "hour": 15,
+          "transactions": 36332,
+          "clean_transactions": 36163,
+          "fraud_cases": 169,
+          "fraud_rate": 0.004651546845755808
+        },
+        {
+          "hour": 16,
+          "transactions": 39263,
+          "clean_transactions": 39091,
+          "fraud_cases": 172,
+          "fraud_rate": 0.004380714667753355
+        },
+        {
+          "hour": 17,
+          "transactions": 36891,
+          "clean_transactions": 36715,
+          "fraud_cases": 176,
+          "fraud_rate": 0.004770811308991353
+        },
+        {
+          "hour": 18,
+          "transactions": 46566,
+          "clean_transactions": 46396,
+          "fraud_cases": 170,
+          "fraud_rate": 0.003650732293948374
+        },
+        {
+          "hour": 19,
+          "transactions": 50445,
+          "clean_transactions": 50274,
+          "fraud_cases": 171,
+          "fraud_rate": 0.003389830508474576
+        },
+        {
+          "hour": 20,
+          "transactions": 42533,
+          "clean_transactions": 42363,
+          "fraud_cases": 170,
+          "fraud_rate": 0.003996896527402253
+        },
+        {
+          "hour": 21,
+          "transactions": 20526,
+          "clean_transactions": 20353,
+          "fraud_cases": 173,
+          "fraud_rate": 0.00842833479489428
+        },
+        {
+          "hour": 22,
+          "transactions": 16790,
+          "clean_transactions": 16615,
+          "fraud_cases": 175,
+          "fraud_rate": 0.01042287075640262
+        },
+        {
+          "hour": 23,
+          "transactions": 11866,
+          "clean_transactions": 11704,
+          "fraud_cases": 162,
+          "fraud_rate": 0.013652452384965447
+        }
+      ]
+    },
+    "CASH_OUT": {
+      "amount_percentiles": {
+        "clean": {
+          "p50": 146946.56,
+          "p75": 246181.18,
+          "p90": 354311.07,
+          "p95": 426154.64,
+          "p99": 572665.05
+        },
+        "fraud": {
+          "p50": 435516.91,
+          "p75": 1500761.03,
+          "p90": 4453316.69,
+          "p95": 7841465.04,
+          "p99": 10000000.0
+        }
+      },
+      "by_hour": [
+        {
+          "hour": 0,
+          "transactions": 11997,
+          "clean_transactions": 11847,
+          "fraud_cases": 150,
+          "fraud_rate": 0.012503125781445362
+        },
+        {
+          "hour": 1,
+          "transactions": 3898,
+          "clean_transactions": 3718,
+          "fraud_cases": 180,
+          "fraud_rate": 0.046177526936890714
+        },
+        {
+          "hour": 2,
+          "transactions": 1256,
+          "clean_transactions": 1070,
+          "fraud_cases": 186,
+          "fraud_rate": 0.1480891719745223
+        },
+        {
+          "hour": 3,
+          "transactions": 432,
+          "clean_transactions": 269,
+          "fraud_cases": 163,
+          "fraud_rate": 0.3773148148148148
+        },
+        {
+          "hour": 4,
+          "transactions": 277,
+          "clean_transactions": 140,
+          "fraud_cases": 137,
+          "fraud_rate": 0.49458483754512633
+        },
+        {
+          "hour": 5,
+          "transactions": 373,
+          "clean_transactions": 190,
+          "fraud_cases": 183,
+          "fraud_rate": 0.4906166219839142
+        },
+        {
+          "hour": 6,
+          "transactions": 517,
+          "clean_transactions": 338,
+          "fraud_cases": 179,
+          "fraud_rate": 0.34622823984526113
+        },
+        {
+          "hour": 7,
+          "transactions": 1494,
+          "clean_transactions": 1330,
+          "fraud_cases": 164,
+          "fraud_rate": 0.10977242302543508
+        },
+        {
+          "hour": 8,
+          "transactions": 7659,
+          "clean_transactions": 7475,
+          "fraud_cases": 184,
+          "fraud_rate": 0.024024024024024024
+        },
+        {
+          "hour": 9,
+          "transactions": 94825,
+          "clean_transactions": 94655,
+          "fraud_cases": 170,
+          "fraud_rate": 0.001792776166622726
+        },
+        {
+          "hour": 10,
+          "transactions": 150982,
+          "clean_transactions": 150794,
+          "fraud_cases": 188,
+          "fraud_rate": 0.0012451815448199122
+        },
+        {
+          "hour": 11,
+          "transactions": 160847,
+          "clean_transactions": 160685,
+          "fraud_cases": 162,
+          "fraud_rate": 0.001007168302797068
+        },
+        {
+          "hour": 12,
+          "transactions": 177388,
+          "clean_transactions": 177217,
+          "fraud_cases": 171,
+          "fraud_rate": 0.0009639885448846596
+        },
+        {
+          "hour": 13,
+          "transactions": 173719,
+          "clean_transactions": 173545,
+          "fraud_cases": 174,
+          "fraud_rate": 0.0010016175547867532
+        },
+        {
+          "hour": 14,
+          "transactions": 161573,
+          "clean_transactions": 161395,
+          "fraud_cases": 178,
+          "fraud_rate": 0.0011016692145346067
+        },
+        {
+          "hour": 15,
+          "transactions": 151804,
+          "clean_transactions": 151632,
+          "fraud_cases": 172,
+          "fraud_rate": 0.0011330399725962424
+        },
+        {
+          "hour": 16,
+          "transactions": 161643,
+          "clean_transactions": 161470,
+          "fraud_cases": 173,
+          "fraud_rate": 0.0010702597699869464
+        },
+        {
+          "hour": 17,
+          "transactions": 165915,
+          "clean_transactions": 165738,
+          "fraud_cases": 177,
+          "fraud_rate": 0.0010668113190489105
+        },
+        {
+          "hour": 18,
+          "transactions": 224115,
+          "clean_transactions": 223942,
+          "fraud_cases": 173,
+          "fraud_rate": 0.0007719251277246057
+        },
+        {
+          "hour": 19,
+          "transactions": 249488,
+          "clean_transactions": 249317,
+          "fraud_cases": 171,
+          "fraud_rate": 0.000685403706791509
+        },
+        {
+          "hour": 20,
+          "transactions": 196356,
+          "clean_transactions": 196186,
+          "fraud_cases": 170,
+          "fraud_rate": 0.0008657744097455642
+        },
+        {
+          "hour": 21,
+          "transactions": 70400,
+          "clean_transactions": 70226,
+          "fraud_cases": 174,
+          "fraud_rate": 0.002471590909090909
+        },
+        {
+          "hour": 22,
+          "transactions": 44374,
+          "clean_transactions": 44198,
+          "fraud_cases": 176,
+          "fraud_rate": 0.0039662865642042635
+        },
+        {
+          "hour": 23,
+          "transactions": 26168,
+          "clean_transactions": 26007,
+          "fraud_cases": 161,
+          "fraud_rate": 0.00615255273616631
+        }
+      ]
+    }
+  },
+  "q4_destination_behaviors": {
+    "scope": [
+      "TRANSFER",
+      "CASH_OUT"
+    ],
+    "unique_destinations": 509565,
+    "repeated_destinations": 381234,
+    "transactions_to_repeated_destinations": 2642078,
+    "fraud_cases_to_repeated_destinations": 5111,
+    "max_transactions_at_one_destination": 75,
+    "transfer_rows_with_same_step_amount_cash_out": 4942,
+    "fraud_transfer_rows_with_same_step_amount_cash_out": 4078,
+    "interpretation": "Same-step, same-amount pairs are possible links. The dataset cannot establish their within-step order or confirm that they belong to the same event."
+  },
+  "q5_tier1_tradeoff": {
+    "scope": [
+      "TRANSFER",
+      "CASH_OUT"
+    ],
+    "model": "HistGradientBoostingClassifier",
+    "model_features": [
+      "log_amount",
+      "hour_sin",
+      "hour_cos",
+      "is_cash_out"
+    ],
+    "source_features": [
+      "step",
+      "type",
+      "amount"
+    ],
+    "score_interpretation": "Class-balanced score on a 0–100 scale, not a calibrated fraud probability.",
+    "threshold_policy": "Maximize validation recall within 5–15% routed for MEDIUM and 1–5% for HIGH; break ties by lower routing and report both cutoffs on the untouched test split.",
+    "splits": {
+      "train": {
+        "first_step": 1,
+        "last_step": 281,
+        "transactions": 1672907,
+        "fraud_cases": 3193
+      },
+      "validation": {
+        "first_step": 282,
+        "last_step": 354,
+        "transactions": 544998,
+        "fraud_cases": 762
+      },
+      "test": {
+        "first_step": 355,
+        "last_step": 743,
+        "transactions": 552504,
+        "fraud_cases": 4258
+      }
+    },
+    "amount_rule_curve": [
+      {
+        "target_validation_routing_rate": 0.01,
+        "validation": {
+          "threshold": 9201493.0,
+          "eligible_transactions": 544998,
+          "routed_transactions": 5450,
+          "routing_rate": 0.010000036697382376,
+          "true_positives": 20,
+          "false_positives": 5430,
+          "recall": 0.026246719160104987,
+          "false_positive_rate": 0.009977289264216259
+        },
+        "test": {
+          "threshold": 9201493.0,
+          "eligible_transactions": 552504,
+          "routed_transactions": 422,
+          "routing_rate": 0.0007637953752371024,
+          "true_positives": 222,
+          "false_positives": 200,
+          "recall": 0.052137153593236264,
+          "false_positive_rate": 0.0003647997431809808
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.025,
+        "validation": {
+          "threshold": 3131122.22,
+          "eligible_transactions": 544998,
+          "routed_transactions": 13625,
+          "routing_rate": 0.025000091743455938,
+          "true_positives": 96,
+          "false_positives": 13529,
+          "recall": 0.12598425196850394,
+          "false_positive_rate": 0.02485870100471119
+        },
+        "test": {
+          "threshold": 3131122.22,
+          "eligible_transactions": 552504,
+          "routed_transactions": 4919,
+          "routing_rate": 0.008903102963960442,
+          "true_positives": 630,
+          "false_positives": 4289,
+          "recall": 0.14795678722404884,
+          "false_positive_rate": 0.007823130492516133
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.05,
+        "validation": {
+          "threshold": 1616227.54,
+          "eligible_transactions": 544998,
+          "routed_transactions": 27250,
+          "routing_rate": 0.050000183486911876,
+          "true_positives": 166,
+          "false_positives": 27084,
+          "recall": 0.2178477690288714,
+          "false_positive_rate": 0.04976517540184773
+        },
+        "test": {
+          "threshold": 1616227.54,
+          "eligible_transactions": 552504,
+          "routed_transactions": 14509,
+          "routing_rate": 0.026260443363305967,
+          "true_positives": 1039,
+          "false_positives": 13470,
+          "recall": 0.2440112728980742,
+          "false_positive_rate": 0.024569262703239055
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.075,
+        "validation": {
+          "threshold": 1030620.36,
+          "eligible_transactions": 544998,
+          "routed_transactions": 40875,
+          "routing_rate": 0.07500027523036781,
+          "true_positives": 218,
+          "false_positives": 40657,
+          "recall": 0.28608923884514437,
+          "false_positive_rate": 0.07470472368604797
+        },
+        "test": {
+          "threshold": 1030620.36,
+          "eligible_transactions": 552504,
+          "routed_transactions": 27278,
+          "routing_rate": 0.0493715882599945,
+          "true_positives": 1417,
+          "false_positives": 25861,
+          "recall": 0.3327853452325035,
+          "false_positive_rate": 0.04717043079201672
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.1,
+        "validation": {
+          "threshold": 700118.42,
+          "eligible_transactions": 544998,
+          "routed_transactions": 54500,
+          "routing_rate": 0.10000036697382375,
+          "true_positives": 290,
+          "false_positives": 54210,
+          "recall": 0.3805774278215223,
+          "false_positive_rate": 0.09960752320684409
+        },
+        "test": {
+          "threshold": 700118.42,
+          "eligible_transactions": 552504,
+          "routed_transactions": 42395,
+          "routing_rate": 0.07673247614496909,
+          "true_positives": 1777,
+          "false_positives": 40618,
+          "recall": 0.4173320807891029,
+          "false_positive_rate": 0.07408717984262539
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.125,
+        "validation": {
+          "threshold": 543915.49,
+          "eligible_transactions": 544998,
+          "routed_transactions": 68125,
+          "routing_rate": 0.1250004587172797,
+          "true_positives": 332,
+          "false_positives": 67793,
+          "recall": 0.4356955380577428,
+          "false_positive_rate": 0.12456544587274639
+        },
+        "test": {
+          "threshold": 543915.49,
+          "eligible_transactions": 552504,
+          "routed_transactions": 56502,
+          "routing_rate": 0.10226532296598757,
+          "true_positives": 1979,
+          "false_positives": 54523,
+          "recall": 0.46477219351808363,
+          "false_positive_rate": 0.09944988198728308
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.15,
+        "validation": {
+          "threshold": 465895.48,
+          "eligible_transactions": 544998,
+          "routed_transactions": 81750,
+          "routing_rate": 0.15000055046073563,
+          "true_positives": 358,
+          "false_positives": 81392,
+          "recall": 0.46981627296587924,
+          "false_positive_rate": 0.14955276754937197
+        },
+        "test": {
+          "threshold": 465895.48,
+          "eligible_transactions": 552504,
+          "routed_transactions": 69846,
+          "routing_rate": 0.12641718430997784,
+          "true_positives": 2115,
+          "false_positives": 67731,
+          "recall": 0.49671207139502116,
+          "false_positive_rate": 0.12354125702695505
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.2,
+        "validation": {
+          "threshold": 378379.08,
+          "eligible_transactions": 544998,
+          "routed_transactions": 109000,
+          "routing_rate": 0.2000007339476475,
+          "true_positives": 390,
+          "false_positives": 108610,
+          "recall": 0.5118110236220472,
+          "false_positive_rate": 0.19956415966602722
+        },
+        "test": {
+          "threshold": 378379.08,
+          "eligible_transactions": 552504,
+          "routed_transactions": 96351,
+          "routing_rate": 0.1743896876764693,
+          "true_positives": 2320,
+          "false_positives": 94031,
+          "recall": 0.5448567402536402,
+          "false_positive_rate": 0.17151242325525404
+        }
+      }
+    ],
+    "model_curve": [
+      {
+        "target_validation_routing_rate": 0.01,
+        "validation": {
+          "threshold": 92.41188078951846,
+          "eligible_transactions": 544998,
+          "routed_transactions": 6914,
+          "routing_rate": 0.012686285087284723,
+          "true_positives": 336,
+          "false_positives": 6578,
+          "recall": 0.4409448818897638,
+          "false_positive_rate": 0.012086668283612257
+        },
+        "test": {
+          "threshold": 92.41188078951846,
+          "eligible_transactions": 552504,
+          "routed_transactions": 7059,
+          "routing_rate": 0.012776378089570392,
+          "true_positives": 1975,
+          "false_positives": 5084,
+          "recall": 0.4638327853452325,
+          "false_positive_rate": 0.009273209471660533
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.025,
+        "validation": {
+          "threshold": 89.07285932514897,
+          "eligible_transactions": 544998,
+          "routed_transactions": 14311,
+          "routing_rate": 0.02625881195894297,
+          "true_positives": 372,
+          "false_positives": 13939,
+          "recall": 0.4881889763779528,
+          "false_positive_rate": 0.025612050654495476
+        },
+        "test": {
+          "threshold": 89.07285932514897,
+          "eligible_transactions": 552504,
+          "routed_transactions": 10470,
+          "routing_rate": 0.018950089049129055,
+          "true_positives": 2100,
+          "false_positives": 8370,
+          "recall": 0.4931892907468295,
+          "false_positive_rate": 0.015266869252124046
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.05,
+        "validation": {
+          "threshold": 79.93399536443336,
+          "eligible_transactions": 544998,
+          "routed_transactions": 27336,
+          "routing_rate": 0.050157982231127454,
+          "true_positives": 439,
+          "false_positives": 26897,
+          "recall": 0.5761154855643045,
+          "false_positive_rate": 0.049421574464019284
+        },
+        "test": {
+          "threshold": 79.93399536443336,
+          "eligible_transactions": 552504,
+          "routed_transactions": 21411,
+          "routing_rate": 0.0387526606142218,
+          "true_positives": 2475,
+          "false_positives": 18936,
+          "recall": 0.5812588069516205,
+          "false_positive_rate": 0.034539239684375264
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.075,
+        "validation": {
+          "threshold": 67.12076921866714,
+          "eligible_transactions": 544998,
+          "routed_transactions": 40901,
+          "routing_rate": 0.07504798182745624,
+          "true_positives": 490,
+          "false_positives": 40411,
+          "recall": 0.6430446194225722,
+          "false_positive_rate": 0.0742527138961774
+        },
+        "test": {
+          "threshold": 67.12076921866714,
+          "eligible_transactions": 552504,
+          "routed_transactions": 40152,
+          "routing_rate": 0.07267277702966857,
+          "true_positives": 2826,
+          "false_positives": 37326,
+          "recall": 0.6636918741193049,
+          "false_positive_rate": 0.06808257606986645
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.1,
+        "validation": {
+          "threshold": 59.740126323345976,
+          "eligible_transactions": 544998,
+          "routed_transactions": 55128,
+          "routing_rate": 0.10115266478042122,
+          "true_positives": 523,
+          "false_positives": 54605,
+          "recall": 0.6863517060367454,
+          "false_positive_rate": 0.10033331128407529
+        },
+        "test": {
+          "threshold": 59.740126323345976,
+          "eligible_transactions": 552504,
+          "routed_transactions": 57047,
+          "routing_rate": 0.10325174116386487,
+          "true_positives": 3043,
+          "false_positives": 54004,
+          "recall": 0.7146547674964773,
+          "false_positive_rate": 0.09850322665372843
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.125,
+        "validation": {
+          "threshold": 53.5464192614532,
+          "eligible_transactions": 544998,
+          "routed_transactions": 68171,
+          "routing_rate": 0.12508486269674385,
+          "true_positives": 549,
+          "false_positives": 67622,
+          "recall": 0.7204724409448819,
+          "false_positive_rate": 0.12425124394564123
+        },
+        "test": {
+          "threshold": 53.5464192614532,
+          "eligible_transactions": 552504,
+          "routed_transactions": 72375,
+          "routing_rate": 0.130994526736458,
+          "true_positives": 3204,
+          "false_positives": 69171,
+          "recall": 0.7524659464537341,
+          "false_positive_rate": 0.1261678151778581
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.15,
+        "validation": {
+          "threshold": 48.94829997762179,
+          "eligible_transactions": 544998,
+          "routed_transactions": 82004,
+          "routing_rate": 0.15046660721690722,
+          "true_positives": 573,
+          "false_positives": 81431,
+          "recall": 0.7519685039370079,
+          "false_positive_rate": 0.14962442763800998
+        },
+        "test": {
+          "threshold": 48.94829997762179,
+          "eligible_transactions": 552504,
+          "routed_transactions": 87628,
+          "routing_rate": 0.15860156668549005,
+          "true_positives": 3323,
+          "false_positives": 84305,
+          "recall": 0.7804133395960545,
+          "false_positive_rate": 0.15377221174436292
+        }
+      },
+      {
+        "target_validation_routing_rate": 0.2,
+        "validation": {
+          "threshold": 42.74932081097044,
+          "eligible_transactions": 544998,
+          "routed_transactions": 109179,
+          "routing_rate": 0.20032917551991017,
+          "true_positives": 615,
+          "false_positives": 108564,
+          "recall": 0.8070866141732284,
+          "false_positive_rate": 0.1994796375101978
+        },
+        "test": {
+          "threshold": 42.74932081097044,
+          "eligible_transactions": 552504,
+          "routed_transactions": 118469,
+          "routing_rate": 0.21442197703546037,
+          "true_positives": 3526,
+          "false_positives": 114943,
+          "recall": 0.828088304368248,
+          "false_positive_rate": 0.20965588440225738
+        }
+      }
+    ],
+    "recommended_thresholds": {
+      "THRESHOLD_MEDIUM": 53.5464192614532,
+      "THRESHOLD_HIGH": 89.07285932514897
+    },
+    "recommended_medium": {
+      "target_validation_routing_rate": 0.125,
+      "validation": {
+        "threshold": 53.5464192614532,
+        "eligible_transactions": 544998,
+        "routed_transactions": 68171,
+        "routing_rate": 0.12508486269674385,
+        "true_positives": 549,
+        "false_positives": 67622,
+        "recall": 0.7204724409448819,
+        "false_positive_rate": 0.12425124394564123
+      },
+      "test": {
+        "threshold": 53.5464192614532,
+        "eligible_transactions": 552504,
+        "routed_transactions": 72375,
+        "routing_rate": 0.130994526736458,
+        "true_positives": 3204,
+        "false_positives": 69171,
+        "recall": 0.7524659464537341,
+        "false_positive_rate": 0.1261678151778581
+      }
+    },
+    "recommended_high": {
+      "target_validation_routing_rate": 0.025,
+      "validation": {
+        "threshold": 89.07285932514897,
+        "eligible_transactions": 544998,
+        "routed_transactions": 14311,
+        "routing_rate": 0.02625881195894297,
+        "true_positives": 372,
+        "false_positives": 13939,
+        "recall": 0.4881889763779528,
+        "false_positive_rate": 0.025612050654495476
+      },
+      "test": {
+        "threshold": 89.07285932514897,
+        "eligible_transactions": 552504,
+        "routed_transactions": 10470,
+        "routing_rate": 0.018950089049129055,
+        "true_positives": 2100,
+        "false_positives": 8370,
+        "recall": 0.4931892907468295,
+        "false_positive_rate": 0.015266869252124046
+      }
+    }
+  }
+}
